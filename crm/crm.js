@@ -1,5 +1,5 @@
 /* Engaz CRM festive login. No dependencies.
-   1 copy  2 snow  3 hats and ornaments  4 touch  5 form and ending. */
+   1 copy  2 snow  3 hats and ornaments  4 touch  5 form and ending. hat.js must load first. */
 {
 const $ = id => document.getElementById(id), root = document.documentElement;
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -9,8 +9,8 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- 1 copy ---------- */
 const COPY = {
-  en: { title: 'Log in to your account', sub: 'Welcome back! Please enter your details.', email: 'Work email', password: 'Password', remember: 'Remember for 30 days', forgot: 'Forgot password?', login: 'Log in', busy: 'Logging in…', by: 'Created by', hny: "Happy New Year. You're in!", replay: 'Back to login', head: 'The easiest CRM for real estate.', lead: 'Manage leads, properties and sales activity in one CRM.', done: 'This is where your CRM opens.', caps: 'Caps Lock is on.', eEmpty: 'Enter your work email.', eEmail: 'This email looks incomplete. Try name@company.com.', ePass: 'Enter your password.', show: 'Show password', snow: 'Falling snow', code: 'AR', lang: 'Switch to Arabic' },
-  ar: { title: 'سجّل الدخول إلى حسابك', sub: 'أهلاً بعودتك! يُرجى إدخال بياناتك.', email: 'بريد العمل الإلكتروني', password: 'كلمة المرور', remember: 'تذكّرني لمدة 30 يومًا', forgot: 'نسيت كلمة المرور؟', login: 'تسجيل الدخول', busy: 'جارٍ الدخول…', by: 'صُنع بواسطة', hny: 'عام سعيد! تم تسجيل دخولك', replay: 'العودة لتسجيل الدخول', head: 'أسهل CRM للشركات العقارية.', lead: 'أدِر العملاء المحتملين والوحدات ونشاط المبيعات في نظام واحد.', done: 'من هنا سيفتح نظام CRM الخاص بك.', caps: 'مفتاح Caps Lock مفعّل.', eEmpty: 'أدخل بريد العمل الإلكتروني.', eEmail: 'البريد الإلكتروني غير مكتمل. مثال: name@company.com', ePass: 'أدخل كلمة المرور.', show: 'إظهار كلمة المرور', snow: 'تساقط الثلج', code: 'EN', lang: 'التبديل إلى الإنجليزية' }
+  en: { title: 'Log in to your account', sub: 'Welcome back! Please enter your details.', email: 'Work email', password: 'Password', remember: 'Remember for 30 days', forgot: 'Forgot password?', login: 'Log in', busy: 'Logging in…', by: 'Created by', hny: "Happy New Year. You're in!", replay: 'Back to login', head: 'The easiest CRM for real estate.', lead: 'Manage leads, properties and sales activity in one CRM.', go: 'Go to dashboard', done: 'Taking you to your dashboard.', caps: 'Caps Lock is on.', eEmpty: 'Enter your work email.', eEmail: 'This email looks incomplete. Try name@company.com.', ePass: 'Enter your password.', show: 'Show password', snow: 'Falling snow', code: 'AR', lang: 'Switch to Arabic' },
+  ar: { title: 'سجّل الدخول إلى حسابك', sub: 'أهلاً بعودتك! يُرجى إدخال بياناتك.', email: 'بريد العمل الإلكتروني', password: 'كلمة المرور', remember: 'تذكّرني لمدة 30 يومًا', forgot: 'نسيت كلمة المرور؟', login: 'تسجيل الدخول', busy: 'جارٍ الدخول…', by: 'صُنع بواسطة', hny: 'عام سعيد! تم تسجيل دخولك', replay: 'العودة لتسجيل الدخول', head: 'أسهل CRM للشركات العقارية.', lead: 'أدِر العملاء المحتملين والوحدات ونشاط المبيعات في نظام واحد.', go: 'الذهاب إلى لوحة التحكم', done: 'جارٍ نقلك إلى لوحة التحكم.', caps: 'مفتاح Caps Lock مفعّل.', eEmpty: 'أدخل بريد العمل الإلكتروني.', eEmail: 'البريد الإلكتروني غير مكتمل. مثال: name@company.com', ePass: 'أدخل كلمة المرور.', show: 'إظهار كلمة المرور', snow: 'تساقط الثلج', code: 'EN', lang: 'التبديل إلى الإنجليزية' }
 };
 let lang = store.get('engaz-lang') === 'ar' ? 'ar' : 'en', snowing = !calm.matches && store.get('engaz-snow') !== 'off';
 const t = k => COPY[lang][k];
@@ -120,7 +120,7 @@ function frame(now) {
     const k = Math.min(1, (b.life - b.age) * 3); if (b.r * k < .4) continue;
     front.fillStyle = b.x > P.left && b.x < P.right ? '#fff' : '#a9c4ff'; front.beginPath(); front.arc(b.x, b.y, b.r * k, 0, 6.3); front.fill();
   }
-  if (!calm.matches) { orns.forEach(o => swing(o, dt)); hatStep(hat, dt) }
+  if (!calm.matches) { orns.forEach(o => swing(o, dt)); hatStep(hat, dt); EngazHat.hatStep(small, dt, clock) }
 }
 function powder(b, n) { if (calm.matches) return; for (let i = 0; i < n; i++) bits.push({ x: rand(b.left, b.right), y: rand(b.top, b.bottom), vx: rand(-130, 130), vy: rand(-190, -30), r: rand(1.2, 3.2), age: 0, life: rand(.8, 1.5) }) }
 
@@ -128,6 +128,8 @@ function powder(b, n) { if (calm.matches) return; for (let i = 0; i < n; i++) bi
 /* The hat is two pictures: the body, and a tail that is redrawn in thin strips so it can bend and swing. */
 const art = ['body', 'tail'].map(n => { const i = new Image(); i.src = `assets/hat-${n}.webp`; i.onload = () => hatDraw(hat); return i });
 const hat = { el: $('hat'), c: $('hat').getContext('2d'), x: 0, vx: 0, up: 0, vu: 0, a: 0, va: 0, p: rand(0, 6), over: false };
+const small = EngazHat.logoHat; if (!calm.matches) small.up = -260; // the flat hat on the form's logo, same as on the HR login
+$('hat-hit').onclick = () => { EngazHat.hop(small, 2); powder(small.el.getBoundingClientRect(), 14) };
 const SRC = 840, TOP = 235, POM = 540;
 function hatDraw(h) {
   const w = Math.round(h.el.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!w || !art.every(i => i.complete && i.naturalWidth)) return;
@@ -170,6 +172,7 @@ addEventListener('pointermove', e => {
   const dx = e.clientX - mouse.x, fresh = Math.abs(dx) > 400; mouse.x = e.clientX; mouse.y = e.clientY; if (fresh) return;
   mouse.vx = clamp(mouse.vx + dx * 6, -500, 500); if (busy) return;
   { const h = hat, over = inside(h.el.getBoundingClientRect(), mouse.x, mouse.y); if (over && !h.over) hop(h, .9); if (over) h.vx += dx * 14; h.over = over }
+  { const h = small, over = inside(h.el.getBoundingClientRect(), mouse.x, mouse.y); if (over && !h.over) EngazHat.hop(h, 1.5); if (over) h.tvx += dx * 26; h.over = over }
   if (!dx) return;
   for (const l of ledges) if (l.box && mouse.y > l.box.top - 18 && mouse.y < l.box.top + (l.id === 'login' ? 28 : 10) && mouse.x > l.box.left - 8 && mouse.x < l.box.right + 8) {
     const n = Math.max(1, Math.ceil(Math.abs(dx) / 5)); for (let s = n - 1; s >= 0; s--) brush(l, mouse.x - dx * s / n, Math.sign(dx), Math.abs(dx) * 14);
@@ -179,7 +182,7 @@ addEventListener('pointerdown', e => {
   mouse.x = e.clientX; mouse.y = e.clientY; const b = $('big').getBoundingClientRect();
   if (inside(b, mouse.x, mouse.y)) { hop(hat, 1.4); powder(hat.el.getBoundingClientRect(), 20) }
 });
-root.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; hat.over = false });
+root.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; hat.over = small.over = false });
 let sweepAt = 0;
 function sweep(now) {
   if (!sweepAt) return; const k = (now - sweepAt) / 600;
@@ -210,12 +213,20 @@ $('form').onsubmit = async e => {
 function reset() { busy = false; $('login').firstElementChild.textContent = t('login') }
 
 /* the logo rises out of the snow with a burst of light; the movement itself is in crm.css under .done */
+const WAIT = 5; // seconds until the dashboard opens by itself
+let leave = 0;
+function countdown() {
+  const end = performance.now() + WAIT * 1000, show = () => { const s = Math.ceil((end - performance.now()) / 1000); $('count').textContent = Math.max(0, s); if (s <= 0) { clearInterval(leave); $('go').click() } };
+  clearInterval(leave); leave = setInterval(show, 100); show();
+}
+$('go').onclick = () => { clearInterval(leave); store.set('engaz-lang', lang) };
+addEventListener('pageshow', e => { if (e.persisted && busy) $('replay').click() }); // browser Back returns to a clean form
 function finale() {
   document.body.classList.add('done'); $('form').hidden = true; $('finale').hidden = false; $('finale').focus({ preventScroll: true });
   if (!calm.matches) setTimeout(() => hop(hat, 1.3), 450);
-  /* PRODUCTION: go to the CRM from here, about three seconds later, so people can read the message. */
+  countdown(); /* PRODUCTION: point #go at the real dashboard address. */
 }
-$('replay').onclick = () => { document.body.classList.remove('done'); $('finale').hidden = true; $('form').hidden = false; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
+$('replay').onclick = () => { clearInterval(leave); document.body.classList.remove('done'); $('finale').hidden = true; $('form').hidden = false; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
 
 addEventListener('resize', size);
 paintCopy(); size(); mark(); requestAnimationFrame(frame);

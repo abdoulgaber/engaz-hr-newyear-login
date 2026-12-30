@@ -47,6 +47,6 @@ python3 -m http.server 8000
 
 To remove the hats, delete the `<svg class="hat">` elements and `#hat-hit` in both HTML files, then `hat.js` and the code that calls it.
 
-## CRM login
+## CRM login and dashboard
 
-The festive Engaz CRM login lives in [`crm/`](crm/), with its own files and README.
+The festive Engaz CRM login and dashboard live in [`crm/`](crm/), with its own files and README.
