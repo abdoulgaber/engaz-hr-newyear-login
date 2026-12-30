@@ -122,7 +122,6 @@ footer p{margin:0}
 .lens{animation:lens .7s 3s both}
 @keyframes lens{from{opacity:0}}
 .hat{position:absolute;left:-21.9%;top:-37.4%;width:80%;aspect-ratio:1;transform-origin:59% 59%} /* the canvas is larger than the hat, so the swinging tail is never cut */
-.cap{position:absolute;left:62%;top:-5.5%;width:34%;transform:rotate(7deg)}
 .drift{left:50%;bottom:-3%;width:150%;height:29%;max-width:none;translate:-50% 0}
 .done .big{transform:translateY(-26%) scale(1.12)}
 .done .wings{transform:translateY(-190px)}
