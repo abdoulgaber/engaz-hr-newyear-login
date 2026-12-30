@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 438" role="img" aria-label="Engaz Books">
+  <defs>
+    <linearGradient id="ebm-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1257F7"/><stop offset="1" stop-color="#0541E2"/></linearGradient>
+    <linearGradient id="ebm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AAEFA"/><stop offset="1" stop-color="#A9C6FD"/></linearGradient>
+    <linearGradient id="ebm-coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFD5FD"/><stop offset="1" stop-color="#8DB0FA"/></linearGradient>
+  </defs>
+  <path class="mk-circle" fill="url(#ebm-blue)" d="M57.70 336.30 A197 197 0 1 1 336.30 336.30 L197 197 Z"/>
+  <path class="mk-sector" fill="url(#ebm-sky)" stroke="#7DA2F2" stroke-width="2" stroke-linejoin="round" d="M197 241 L336.30 380.30 A197 197 0 0 1 57.70 380.30 Z"/>
+  <g class="mk-coin">
+    <circle cx="382" cy="183" r="110" fill="url(#ebm-coin)" stroke="#7DA2F2" stroke-width="2"/>
+    <g class="mk-dollar" transform="translate(346.5 127.0)" fill="none" stroke="#EEF3FF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 30 C58 17 46 9 35.5 9 C21 9 10 19 10 31 C10 45 22 51 35.5 55 C50 59 62 66 62 81 C62 95 49 103 35.5 103 C21 103 9 95 9 82"/><path d="M35.5 0 V112"/>
+    </g>
+  </g>
+</svg>

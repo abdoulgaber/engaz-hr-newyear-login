@@ -4,6 +4,8 @@ Christmas and New Year theme for the Engaz HR login page and dashboard. This is 
 
 Plain HTML, CSS and JavaScript. No libraries and no build step.
 
+The Engaz Books version is in [`books/`](books/README.md).
+
 ## Run it
 
 Open `index.html` (login, which leads into the dashboard) or `dashboard.html` in a browser, or serve the folder:
