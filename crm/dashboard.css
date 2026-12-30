@@ -184,6 +184,7 @@ bdi{unicode-bidi:isolate;direction:ltr}
 .mini .logo{width:54px}
 .mini nav a span,.mini nav .end,.mini .help>span{display:none}
 .mini nav a,.mini .help{justify-content:center;padding:0}}
+@media(min-width:1600px){.drift{height:80px;bottom:-18px}}
 @media(max-width:1439px){.navi span{display:none}.navi{width:44px;padding:0}}
 @media(max-width:1279px){.work span{display:none}.work{width:44px;padding:0}.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:1fr 1fr}}
 @media(max-width:1023px){
