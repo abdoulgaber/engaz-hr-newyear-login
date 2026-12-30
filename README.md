@@ -18,13 +18,13 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html` | Page markup |
 | `winter.css` | Layout, colours and type |
-| `winter.js` | Copy (English and Arabic), snow, hats, form and the 2027 ending |
+| `winter.js` | Copy (English and Arabic), snow, party hat, form and the 2027 ending |
 | `assets/` | Logo, illustrations, ribbons and ornaments |
 
 ## What it does
 
 - Snow patches on both fields and the Login button brush away with a cursor or a finger, then slowly build back
-- The hat on the logo hops on hover and jumps on click
+- The party hat on the logo hops on hover, and pops confetti on click
 - The hanging ornaments swing when the cursor passes
 - The snowflake button turns the snow off and remembers the choice
 - After login, the "A" in the wordmark draws 2027 as a ribbon
@@ -37,6 +37,6 @@ python3 -m http.server 8000
 - [ ] Have a native speaker check the Arabic copy
 - [ ] Get brand sign-off on the hat on the logo
 - [ ] Check text contrast on the Login button
-- [ ] Decide when the hats and ornaments come down
+- [ ] Decide when the party hat and ornaments come down
 
-To remove the hats, delete the three `<svg class="hat">` elements and `#hat-hit` in `index.html`, then the hat code in `winter.js`.
+To remove the hat, delete the `<svg class="hat">` element and `#hat-hit` in `index.html`, then the hat code in `winter.js`.
