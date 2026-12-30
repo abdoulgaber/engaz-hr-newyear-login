@@ -1,12 +1,12 @@
 # engaz-hr-newyear-login
 
-New Year theme for the Engaz HR login page. This is a design prototype: it is not connected to real login, and nothing typed into it is sent.
+New Year theme for the Engaz HR login page and dashboard. This is a design prototype: it is not connected to real login, nothing typed into it is sent, and all dashboard data is made up.
 
 Plain HTML, CSS and JavaScript. No libraries and no build step.
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder:
+Open `index.html` (login, which leads into the dashboard) or `dashboard.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
@@ -16,10 +16,10 @@ python3 -m http.server 8000
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page markup |
-| `winter.css` | Layout, colours and type |
-| `winter.js` | Copy (English and Arabic), snow, party hat, form and the 2027 ending |
-| `assets/` | Logo, illustrations, ribbons and ornaments |
+| `index.html`, `winter.css`, `winter.js` | Login: copy (English and Arabic), snow, form and the 2027 ending |
+| `dashboard.html`, `dashboard.css`, `dashboard.js` | Dashboard: layout, banner, snowfall and Arabic copy |
+| `hat.js` | The party hat, shared by both pages |
+| `assets/` | Logo, illustrations, ribbons and ornaments; `assets/dash/` holds the dashboard icons from Figma |
 
 ## What it does
 
@@ -27,8 +27,13 @@ python3 -m http.server 8000
 - The party hat on the logo hops on hover, and pops confetti on click
 - The hanging ornaments swing when the cursor passes
 - The snowflake button turns the snow off and remembers the choice
-- After login, the "A" in the wordmark draws 2027 as a ribbon
+- After login, the "A" in the wordmark draws 2027 as a ribbon, then the dashboard opens
+- Snow falls in the dashboard banner and down the side menu, and settles on the Need Help button, where it brushes off
 - Visitors with reduced motion turned on get a still version
+
+## Using the snow in React
+
+`Snowfall` in `dashboard.js` takes a canvas plus `count`, `duration`, `color`, `size`, `stars`, `quiet` and `alpha`. It rebuilds the look of the reference `Snowfall` component, whose package is not on the public npm registry. If your team has that package, use it in the banner with `count={57} duration={7}`.
 
 ## Before it goes live
 
@@ -36,7 +41,8 @@ python3 -m http.server 8000
 - [ ] Remove the "Design prototype" line and the `noindex` tag from `index.html`
 - [ ] Have a native speaker check the Arabic copy
 - [ ] Get brand sign-off on the hat on the logo
-- [ ] Check text contrast on the Login button
+- [ ] Check text contrast on the Login and Need Help buttons
+- [ ] Remember per person when the dashboard banner is closed. The spot is marked `PRODUCTION:` in `dashboard.js`
 - [ ] Decide when the party hat and ornaments come down
 
 To remove the hat, delete the `<svg class="hat">` element and `#hat-hit` in `index.html`, then the hat code in `winter.js`.

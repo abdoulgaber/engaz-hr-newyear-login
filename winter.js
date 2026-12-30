@@ -9,10 +9,10 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- 1 copy ---------- */
 const COPY = {
-  en: { title: 'Log in to your account', sub: 'Welcome back! Please enter your details.', email: 'Email or Phone', password: 'Password', remember: 'Remember for 30 days', forgot: 'Forgot password', login: 'Login', busy: 'Logging in…', by: 'Created by', hny: "Happy New Year. You're in!", replay: 'Back to login', ph: 'name@company.com or +201234567890', eEmail: 'Enter a valid email or phone number.', ePass: 'Enter your password.', show: 'Show password', snow: 'Falling snow', lang: 'Switch to Arabic' },
-  ar: { title: 'سجّل الدخول إلى حسابك', sub: 'أهلاً بعودتك! يُرجى إدخال بياناتك.', email: 'البريد الإلكتروني أو الهاتف', password: 'كلمة المرور', remember: 'تذكّرني لمدة 30 يومًا', forgot: 'نسيت كلمة المرور', login: 'تسجيل الدخول', busy: 'جارٍ الدخول…', by: 'صُنع بواسطة', hny: 'عام سعيد! تم تسجيل دخولك', replay: 'العودة لتسجيل الدخول', ph: 'name@company.com أو ‎+201234567890', eEmail: 'أدخل بريدًا إلكترونيًا أو رقم هاتف صحيحًا.', ePass: 'أدخل كلمة المرور.', show: 'إظهار كلمة المرور', snow: 'تساقط الثلج', lang: 'التبديل إلى الإنجليزية' }
+  en: { title: 'Log in to your account', sub: 'Welcome back! Please enter your details.', email: 'Email or Phone', password: 'Password', remember: 'Remember for 30 days', forgot: 'Forgot password', login: 'Login', busy: 'Logging in…', by: 'Created by', hny: "Happy New Year. You're in!", go: 'Go to dashboard', replay: 'Back to login', ph: 'name@company.com or +201234567890', eEmail: 'Enter a valid email or phone number.', ePass: 'Enter your password.', show: 'Show password', snow: 'Falling snow', lang: 'Switch to Arabic' },
+  ar: { title: 'سجّل الدخول إلى حسابك', sub: 'أهلاً بعودتك! يُرجى إدخال بياناتك.', email: 'البريد الإلكتروني أو الهاتف', password: 'كلمة المرور', remember: 'تذكّرني لمدة 30 يومًا', forgot: 'نسيت كلمة المرور', login: 'تسجيل الدخول', busy: 'جارٍ الدخول…', by: 'صُنع بواسطة', hny: 'عام سعيد! تم تسجيل دخولك', go: 'الانتقال إلى لوحة التحكم', replay: 'العودة لتسجيل الدخول', ph: 'name@company.com أو ‎+201234567890', eEmail: 'أدخل بريدًا إلكترونيًا أو رقم هاتف صحيحًا.', ePass: 'أدخل كلمة المرور.', show: 'إظهار كلمة المرور', snow: 'تساقط الثلج', lang: 'التبديل إلى الإنجليزية' }
 };
-let lang = 'en', snowing = !calm.matches && store.get('engaz-snow') !== 'off';
+let lang = store.get('engaz-lang') === 'ar' ? 'ar' : 'en', snowing = !calm.matches && store.get('engaz-snow') !== 'off';
 const t = k => COPY[lang][k];
 function paintCopy() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -21,7 +21,7 @@ function paintCopy() {
   $('toggle').setAttribute('aria-label', t('snow')); $('toggle').title = t('snow'); $('toggle').setAttribute('aria-pressed', snowing);
   $('lang-code').textContent = lang.toUpperCase(); $('lang').setAttribute('aria-label', t('lang'));
 }
-$('lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; setErr('email'); setErr('password'); paintCopy() };
+$('lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; store.set('engaz-lang', lang); setErr('email'); setErr('password'); paintCopy() };
 
 /* ---------- 2 snow: brand flakes in the air, small natural patches on the fields ---------- */
 const back = $('back').getContext('2d'), front = $('front').getContext('2d'), COL = 2;
@@ -119,7 +119,7 @@ function frame(now) {
     if (b.c) { front.save(); front.translate(b.x, b.y); front.rotate(b.a + b.age * 7); front.fillStyle = b.c; front.fillRect(-b.r * k, -b.r * k * .5, b.r * 2 * k, b.r * k); front.restore(); continue }
     front.beginPath(); front.arc(b.x, b.y, b.r * k, 0, 6.3); front.fill(); front.stroke();
   }
-  if (!calm.matches) { orns.forEach(o => swing(o, dt)); hats.forEach(h => hatStep(h, dt)) }
+  if (!calm.matches) { orns.forEach(o => swing(o, dt)); hats.forEach(h => hatStep(h, dt, clock)) }
 }
 
 /* ---------- 3 touch: brushing the snow, the hats and the ornaments ---------- */
@@ -157,45 +157,8 @@ function swing(o, dt) {
   o.v += (-o.a * 22 - o.v * 1.1 + Math.sin(clock * .8 + o.p) * 12) * dt; o.a = clamp(o.a + o.v * dt, -50, 50); o.el.style.transform = `rotate(${o.a}deg)`;
 }
 
-/* party hat: a vector drawing re-drawn every frame. x and y shift the tip; k says how strongly a point follows it */
-const SHAPES = {
-  party: { pom: [374, -52, 40], soft: .5,
-    body: p => `M258 232Q${p(322, 90, .3)} ${p(374, -40, .5)}Q${p(426, 90, .3)} 490 232Q374 284 258 232Z`,
-    light: p => `M258 232Q${p(322, 90, .3)} ${p(374, -40, .5)}Q${p(345, 90, .3)} 306 249Q280 243 258 232Z`,
-    fold: p => stripe(p, .3, .43) + stripe(p, .6, .72),
-    band: 'M250 226Q374 278 498 226Q506 244 496 254Q374 306 252 254Q242 244 250 226Z' }
-};
-function stripe(p, a, b) { // a band that wraps round the cone and bends with it
-  const n = (...v) => p(...v).split(' ').map(Number), tip = n(374, -40, .5);
-  const at = (t, x0, x1) => { const m = n(x1, 90, .3), q = 1 - t; return [0, 1].map(i => q * q * [x0, 232][i] + 2 * q * t * m[i] + t * t * tip[i]) };
-  const L = t => at(t, 258, 322), R = t => at(t, 490, 426), mid = t => { const l = L(t), r = R(t); return [(l[0] + r[0]) / 2, (l[1] + r[1]) / 2 + (r[0] - l[0]) * .22] };
-  return `M${L(a)}Q${mid(a)} ${R(a)}L${R(b)}Q${mid(b)} ${L(b)}Z`;
-}
-const hats = [...document.querySelectorAll('[data-hat]')].map(el => {
-  const s = SHAPES[el.dataset.hat], q = (tag, cls, d) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); n.setAttribute('class', cls); if (d) n.setAttribute('d', d); el.append(n); return n };
-  const h = { el, s, x: 0, y: 0, tvx: 0, tvy: 0, up: 0, vu: 0, a: 0, va: 0, p: rand(0, 6), over: false };
-  h.body = q('path', 'h-red'); if (s.light) h.light = q('path', 'h-light'); h.fold = q('path', 'h-fold'); h.rim = q('path', 'h-rim'); if (s.crease) q('path', 'h-rim', s.crease);
-  q('path', 'h-fur', s.band); if (s.shade) { q('path', 'h-shade', s.shade); q('path', 'h-edge', s.band) }
-  h.pom = q('circle', 'h-fur'); h.pom.setAttribute('r', s.pom[2]); if (s.shade) { h.pomShade = q('path', 'h-shade') }
-  hatDraw(h); return h;
-});
-function hatDraw(h) {
-  const { s } = h, p = (x, y, k) => `${(x + h.x * k).toFixed(1)} ${(y + h.y * k - Math.abs(h.x) * k * .12).toFixed(1)}`, [cx, cy, r] = s.pom, [X, Y] = p(cx, cy, s.soft).split(' ').map(Number);
-  h.body.setAttribute('d', s.body(p)); h.rim.setAttribute('d', s.body(p)); h.fold.setAttribute('d', s.fold(p)); if (h.light) h.light.setAttribute('d', s.light(p));
-  h.pom.setAttribute('cx', X); h.pom.setAttribute('cy', Y);
-  if (h.pomShade) h.pomShade.setAttribute('d', `M${X + r * .66} ${Y - r * .75}A${r} ${r} 0 1 1 ${X - r * .9} ${Y + r * .43}A${r * .98} ${r * .98} 0 0 0 ${X + r * .66} ${Y - r * .75}Z`);
-  h.el.style.transform = `translate(0,${h.up.toFixed(2)}px) rotate(${h.a.toFixed(2)}deg)`;
-}
-function hop(h, power) { if (calm.matches) return; const dir = -1; h.vu = -900 * power; h.va = -dir * 95 * power; h.tvx += dir * 420 * power; h.tvy -= 300 * power }
-function hatStep(h, dt) {
-  dt /= 2; for (let n = 0; n < 2; n++) {
-    const au = -h.up * 190 - h.vu * 10; h.vu += au * dt; h.up += h.vu * dt; if (h.up > 0) { h.up = 0; if (h.vu > 160) { h.tvy += h.vu * .8; h.vu *= -.34 } else h.vu = 0 } // lands back on the head with a small bounce
-    h.va += (-h.a * 150 - h.va * 11) * dt; h.a += h.va * dt;
-    h.tvx += (-h.x * 95 - h.tvx * 5.5 + Math.sin(clock * 1.1 + h.p) * 420) * dt; h.tvy += (-h.y * 150 - h.tvy * 8 - au * .12) * dt; // the soft tail lags behind
-    h.x = clamp(h.x + h.tvx * dt, -75, 75); h.y = clamp(h.y + h.tvy * dt, -70, 40);
-  }
-  hatDraw(h);
-}
+/* the party hat lives in hat.js, shared with the dashboard */
+const { hats, hop, hatStep } = EngazHat;
 const logoHat = hats[0];
 $('hat-hit').onclick = () => { hop(logoHat, 2.2); confetti() };
 function confetti() {
@@ -231,12 +194,13 @@ function reset() { busy = false; $('login').firstElementChild.textContent = t('l
 
 /* ---------- 5 finale: the A in ENGAZ flies off and draws 2027 with the brand ribbon ---------- */
 const strokes = [...document.querySelectorAll('.yr')].map(el => ({ el, len: el.getTotalLength() })), ship = $('ship'); // "202", then "7"
+let leave = 0;
 function finale() {
   const a = $('rocket').getBoundingClientRect(), box = $('finale');
   document.body.classList.add('done'); box.hidden = false; box.classList.remove('in');
   const ink = (s, k) => { s.el.style.strokeDasharray = s.len + ' ' + s.len; s.el.style.strokeDashoffset = s.len * (1 - k); s.el.style.visibility = k ? '' : 'hidden' };
   strokes.forEach(s => ink(s, calm.matches ? 1 : 0));
-  const end = () => { ship.hidden = true; box.classList.add('in'); box.focus({ preventScroll: true }) };
+  const end = () => { ship.hidden = true; box.classList.add('in'); box.focus({ preventScroll: true }); if (!calm.matches) leave = setTimeout(() => $('go').click(), 2200) }; // moves on by itself, unless motion is reduced
   if (calm.matches) return end();
   $('rocket').style.visibility = 'hidden'; ship.hidden = false;
   const at = (s, d) => { const p = s.el.getPointAtLength(d).matrixTransform(s.el.getScreenCTM()); return [p.x, p.y] };
@@ -258,7 +222,8 @@ function finale() {
     requestAnimationFrame(step);
   })(t0);
 }
-$('replay').onclick = () => { document.body.classList.remove('done'); $('finale').hidden = true; $('rocket').style.visibility = ''; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
+$('go').onclick = () => { clearTimeout(leave); store.set('engaz-lang', lang) };
+$('replay').onclick = () => { clearTimeout(leave); document.body.classList.remove('done'); $('finale').hidden = true; $('rocket').style.visibility = ''; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
 
 addEventListener('resize', size);
 paintCopy(); size(); ready(); requestAnimationFrame(frame);

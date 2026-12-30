@@ -1,5 +1,6 @@
 /* Engaz HR winter login. Layout and tokens from Figma 826:11580. */
 :root{--green:#029873;--green-d:#017a5c;--ink:#101828;--label:#344054;--muted:#475467;--hint:#667085;--line:#d0d5dd;--out:cubic-bezier(.22,1,.36,1)}
+@view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{color-scheme:light}
@@ -81,6 +82,9 @@ footer{position:relative;z-index:2;display:flex;flex-direction:column;align-item
 .finale h2,.finale .ctl{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--out)}
 .finale.in h2,.finale.in .ctl{opacity:1;transform:none}
 .finale.in .ctl{transition-delay:.12s}
+.go{background:var(--green-d);border-color:var(--green-d);color:#fff;text-decoration:none}
+.go:hover{background:#016349}
+.quiet{border-color:transparent;box-shadow:none;margin-top:-8px}
 #ship{position:fixed;z-index:6;left:0;top:0;width:24px;pointer-events:none}
 .done form{opacity:0}
 .done main{visibility:hidden;transition:visibility 0s .35s}

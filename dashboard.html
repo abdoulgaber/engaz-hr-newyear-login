@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Engaz HR New Year dashboard prototype</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<aside id="menu">
+  <canvas id="menu-snow" aria-hidden="true"></canvas>
+  <div class="top">
+    <div class="logo" role="img" aria-label="Engaz HR"><img src="assets/logo.webp" alt=""><img class="a" src="assets/rocket.webp" alt=""><svg class="hat" viewBox="0 0 176 60"><g transform="translate(-6.4 -15.5) scale(.088) rotate(-15 374 369)"><g data-hat="party"></g></g></svg><span id="hat-hit"></span></div>
+    <button type="button" class="fold" id="fold" aria-expanded="true" aria-controls="nav" aria-label="Collapse menu"><img src="assets/dash/collapse.svg" width="40" height="40" alt=""></button>
+  </div>
+  <nav id="nav">
+      <h2>System</h2>
+      <ul>
+        <li><a href="#" aria-current="page" title="Dashboard"><img src="assets/dash/nav-home.svg" width="24" height="24" alt=""><span>Dashboard</span></a></li>
+        <li><a href="#" title="Requests"><img src="assets/dash/nav-requests.svg" width="24" height="24" alt=""><span>Requests</span><img src="assets/dash/chevron-down.svg" width="20" height="20" alt="" class="end"></a></li>
+        <li><a href="#" title="Attendance Management"><img src="assets/dash/nav-attendance.svg" width="24" height="24" alt=""><span>Attendance Management</span><img src="assets/dash/chevron-down.svg" width="20" height="20" alt="" class="end"></a></li>
+      </ul>
+      <h2>Employees</h2>
+      <ul>
+        <li><a href="#" title="Employee Management"><img src="assets/dash/nav-employees.svg" width="24" height="24" alt=""><span>Employee Management</span></a></li>
+        <li><a href="#" title="Organization Chart"><img src="assets/dash/nav-org.svg" width="24" height="24" alt=""><span>Organization Chart</span></a></li>
+      </ul>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="#" title="Policies"><img src="assets/dash/nav-policies.svg" width="24" height="24" alt=""><span>Policies</span></a></li>
+        <li><a href="#" title="Vacations &amp; Holidays"><img src="assets/dash/nav-holidays.svg" width="24" height="24" alt=""><span>Vacations &amp; Holidays</span></a></li>
+        <li><a href="#" title="Announcements"><img src="assets/dash/nav-announcements.svg" width="24" height="24" alt=""><span>Announcements</span></a></li>
+      </ul>
+      <ul class="rest">
+        <li><a href="#" title="Recruitment"><img src="assets/dash/nav-recruitment.svg" width="24" height="24" alt=""><span>Recruitment</span><img src="assets/dash/chevron-down.svg" width="20" height="20" alt="" class="end"></a></li>
+        <li><a href="#" title="Reports"><img src="assets/dash/nav-reports.svg" width="24" height="24" alt=""><span>Reports</span><img src="assets/dash/chevron-down.svg" width="20" height="20" alt="" class="end"></a></li>
+        <li><a href="#" title="Imports &amp; Exports"><img src="assets/dash/nav-imports.svg" width="24" height="24" alt=""><span>Imports &amp; Exports</span></a></li>
+        <li><a href="#" title="System Preferences"><img src="assets/dash/nav-settings.svg" width="24" height="24" alt=""><span>System Preferences</span><img src="assets/dash/chevron-side.svg" width="20" height="20" alt="" class="end side"></a></li>
+      </ul>
+  </nav>
+  <div class="bottom">
+    <div class="help-wrap">
+      <a href="#" class="help" id="help" title="Need Help? Speak up!"><canvas id="help-snow" aria-hidden="true"></canvas><img src="assets/dash/help.svg" width="24" height="24" alt=""><span><span>Need Help?</span> <b>Speak up!</b></span></a>
+      <canvas id="help-pile" aria-hidden="true"></canvas>
+    </div>
+    <p class="by"><span>Created by</span> <img src="assets/engaz.webp" width="45" height="13" alt="Engaz"></p>
+  </div>
+</aside>
+<div id="scrim"></div>
+
+<div class="page">
+  <header>
+    <button type="button" class="icon burger" id="burger" aria-label="Open menu" aria-controls="menu"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+    <img src="assets/dash/home.svg" width="20" height="20" alt="">
+    <div class="tools">
+      <button type="button" class="icon" id="toggle" aria-pressed="true" aria-label="Falling snow" title="Falling snow"><svg width="20" height="20" viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="ic" d="M0-8.5V8.5M-2.6-7.4L0-4.9L2.6-7.4M-2.6 7.4L0 4.9L2.6 7.4"/><use href="#ic" transform="rotate(60)"/><use href="#ic" transform="rotate(120)"/></svg></button>
+      <button type="button" class="icon" id="lang"><img src="assets/dash/globe.svg" width="20" height="20" alt=""><span id="lang-code">EN</span></button>
+      <button type="button" class="icon" aria-label="Notifications"><img src="assets/dash/bell.svg" width="20" height="20" alt=""></button>
+      <button type="button" class="btn branch"><img src="assets/dash/branch.svg" width="20" height="20" alt=""><span>Engaz | Egypt</span><img src="assets/dash/chevron.svg" width="20" height="20" alt=""></button>
+      <details class="who"><summary class="btn"><i class="av">AD</i><span>Administrator</span><img src="assets/dash/chevron.svg" width="20" height="20" alt=""></summary><a href="index.html">Log out</a></details>
+    </div>
+  </header>
+
+  <main>
+    <div class="title">
+      <div><h1>Dashboard</h1><span class="tag company" id="today"></span><p>Welcome back, Administrator</p></div>
+      <div class="acts"><p id="updated" aria-live="polite">Last updated: 4 hours ago</p>
+        <button type="button" class="btn soft" id="refresh"><img src="assets/dash/sync.svg" width="20" height="20" alt=""><span>Refresh</span></button>
+        <button type="button" class="btn solid"><span>Add Employee</span></button></div>
+    </div>
+
+    <section class="banner" id="banner" aria-label="New Year 2027">
+      <svg class="art" viewBox="0 0 760 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#5fd6ac" stop-opacity=".12"/><stop offset=".45" stop-color="#8cebc6"/><stop offset="1" stop-color="#d3fbe6"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#a9f2d3"/><stop offset=".35" stop-color="#38b78e"/><stop offset="1" stop-color="#7fe6be"/></linearGradient>
+          <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#7fe6be"/><stop offset=".55" stop-color="#bff7dc"/><stop offset="1" stop-color="#8cebc6"/></linearGradient>
+          <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2fdf0"/><stop offset=".6" stop-color="#9aefcd"/><stop offset="1" stop-color="#45c69c"/></linearGradient>
+        </defs>
+        <g class="rib"><g transform="translate(-46 0)">
+          <path class="r1" fill="url(#g1)" d="M0 136C120 134 214 66 300 42C326 35 348 34 366 40C342 46 326 58 308 74C262 112 200 136 120 136Z"/>
+          <path class="r2" fill="url(#g2)" d="M300 42C326 34 352 33 372 42C396 54 414 100 448 136L372 136C350 116 340 62 300 42Z"/></g>
+        </g>
+        <g class="num" fill="url(#g4)"><text x="350" y="124">2</text><text x="435" y="124">0</text><text x="529" y="124">2</text><text x="614" y="124">7</text></g>
+        <g class="rib"><path class="r3" fill="url(#g3)" d="M326 136C410 128 490 134 560 126C640 117 700 100 760 74L760 136Z"/></g>
+      </svg>
+      <canvas id="banner-snow" aria-hidden="true"></canvas>
+      <div class="say"><p>New Year 2027</p><h2>Forward together.</h2></div>
+      <button type="button" class="x" id="close" aria-label="Hide this banner"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </section>
+
+    <section class="g4" aria-label="Today">
+      <article class="card metric"><div><h3>Working today</h3><img src="assets/dash/m-working.svg" width="20" height="20" alt=""></div><div><strong>24</strong><small>12 Out of Office</small></div></article>
+      <article class="card metric"><div><h3>Pending Requests</h3><img src="assets/dash/m-requests.svg" width="20" height="20" alt=""></div><div><strong>32</strong><a href="#" class="more"><span>from 32 employees</span><img src="assets/dash/arrow-right.svg" width="20" height="20" alt="" class="flip"></a></div></article>
+      <article class="card metric"><div><h3>Late Check-ins Today</h3><img src="assets/dash/m-late.svg" width="20" height="20" alt=""></div><div><strong>7</strong><a href="#" class="more"><span>View</span><img src="assets/dash/arrow-right.svg" width="20" height="20" alt="" class="flip"></a></div></article>
+      <article class="card metric"><div><h3>Payroll Review</h3><img src="assets/dash/m-payroll.svg" width="20" height="20" alt=""></div><div><strong>0</strong><span class="tag company"><span>Cycle Ends in 3 Days</span></span></div></article>
+    </section>
+
+    <div class="g2">
+      <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-beach.svg" width="16" height="16" alt=""></i><h2>Your Time Off Balance</h2><button type="button" class="btn sm"><img src="assets/dash/add.svg" width="20" height="20" alt=""><span>Request Leave</span></button></div>
+        <ul class="leave">
+          <li><i style="background:#1570ef"></i><span>Annual Vacations</span><b class="bar"><b style="width:88%;background:#1570ef"></b></b><em dir="ltr">13.28 / 15.00</em></li>
+          <li><i style="background:#d92d20"></i><span>Casual Leave</span><b class="bar"><b style="width:73%;background:#d92d20"></b></b><em dir="ltr">11.00 / 15.00</em></li>
+          <li class="two"><i style="background:#ba24d5"></i><span>Excuse Hours</span><small>Early Leave</small><b class="bar"><b style="width:50%;background:#ba24d5"></b></b><em dir="ltr">2.00 / 4.00</em><small>Late arrival</small><b class="bar"><b style="width:50%;background:#ba24d5"></b></b><em dir="ltr">2.00 / 4.00</em></li>
+          <li><i style="background:#027a60"></i><span>Maternity Leave</span><b class="bar"><b style="width:100%;background:#027a60"></b></b><em dir="ltr">90.00 / 90.00</em></li>
+          <li class="off"><i style="background:#667085"></i><span>Hajj Leave</span><em>Not Applicable</em></li>
+        </ul></section>
+      <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-megaphone.svg" width="16" height="16" alt=""></i><h2>Announcements</h2><a href="#" class="all s">View All</a><button type="button" class="btn sm"><img src="assets/dash/add.svg" width="20" height="20" alt=""><span>Add</span></button></div>
+        <ul class="ann">
+          <li><div><span class="tag company"><img src="assets/dash/b-company.svg" width="12" height="12" alt=""><span>Company</span></span><b class="new">New</b><time>28 Dec 2026 - 09:30 AM</time></div><h3><span>Urgent system update required!</span> 😄</h3><p>Attention all personnel! A critical system update is scheduled for tonight at 12:00 AM PST.</p></li>
+          <li><div><span class="tag department"><img src="assets/dash/b-department.svg" width="12" height="12" alt=""><span>Department</span></span><time>28 Dec 2026 - 09:30 AM</time></div><h3><span>Urgent system update required!</span> 😄</h3><p>Attention all personnel! A critical system update is scheduled for tonight at 12:00 AM PST.</p></li>
+          <li><div><span class="tag branch"><img src="assets/dash/b-branch.svg" width="12" height="12" alt=""><span>Branch</span></span><time>28 Dec 2026 - 09:30 AM</time></div><h3><span>Urgent system update required!</span> 😄</h3><p>Attention all personnel! A critical system update is scheduled for tonight at 12:00 AM PST.</p></li>
+        </ul></section>
+    </div>
+
+    <div class="g3">
+      <div class="col">
+        <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-histogram.svg" width="16" height="16" alt=""></i><h2>Attendance Analytics</h2><select class="btn sm" aria-label="Department"><option>All Departments</option><option>Design</option><option>Engineering</option></select><select class="btn sm" aria-label="Period"><option>Week</option><option>Month</option><option>Year</option></select></div>
+          <div class="stats">
+            <div class="donut"><div role="img" aria-label="On time 75%, arriving late 12%, early departure 5%"><img src="assets/dash/donut-1.svg" alt=""><img src="assets/dash/donut-2.svg" alt=""><img src="assets/dash/donut-3.svg" alt=""></div>
+              <ul><li><i style="background:#027a60"></i><span>On Time — 75%</span></li><li><i style="background:#ef6820"></i><span>Arriving Late — 12%</span></li><li><i style="background:#f04438"></i><span>Early Departure — 5%</span></li></ul></div>
+            <div class="table" tabindex="0" role="region" aria-label="Attendance Analytics"><table><thead><tr><th>Rank</th><th>Employee Name</th><th>Behavior</th><th>Times</th></tr></thead><tbody>
+              <tr><td>1</td><td>Fatima Al-Sayed</td><td class="e">Early Leave</td><td>3 times</td></tr>
+              <tr><td>2</td><td>Hassan Mahmoud</td><td class="l">Late Check-in</td><td>2 times</td></tr>
+              <tr><td>3</td><td>Reem Soliman</td><td class="a">Absent</td><td>1 time</td></tr>
+              <tr><td>4</td><td>Amr Abdelaziz</td><td class="l">Late Check-in</td><td>1 time</td></tr>
+              <tr><td>5</td><td>Mariam Sherif</td><td class="e">Early Leave</td><td>1 time</td></tr>
+              <tr><td>6</td><td>Nour Hany</td><td class="e">Early Leave</td><td>1 time</td></tr>
+              <tr><td>7</td><td>Salma Tarek</td><td class="e">Early Leave</td><td>1 time</td></tr>
+              <tr><td>8</td><td>Adam Wael</td><td class="e">Early Leave</td><td>1 time</td></tr>
+              <tr><td>9</td><td>Laila Samir</td><td class="l">Late Check-in</td><td>1 time</td></tr>
+              <tr><td>10</td><td>Omar Nabil</td><td class="e">Early Leave</td><td>1 time</td></tr>
+            </tbody></table></div>
+          </div></section>
+        <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-recruit.svg" width="16" height="16" alt=""></i><h2>Recruitment Overview</h2></div>
+          <div class="four">
+            <article class="card metric"><div><h3>New Candidates Applied</h3><img src="assets/dash/r-candidates.svg" width="20" height="20" alt=""></div><div><strong>24</strong></div></article>
+            <article class="card metric"><div><h3>Active Job Posts</h3><img src="assets/dash/r-posts.svg" width="20" height="20" alt=""></div><div><strong>12</strong><small class="l">4 departments</small></div></article>
+            <article class="card metric"><div><h3>Upcoming Interviews</h3><img src="assets/dash/r-interviews.svg" width="20" height="20" alt=""></div><div><strong>7</strong><span class="tag company"><span>Next: Tomorrow, 10:00 AM</span></span></div></article>
+            <article class="card metric"><div><h3>Empty Vacancies</h3><img src="assets/dash/r-vacancies.svg" width="20" height="20" alt=""></div><div><strong>7</strong></div></article>
+          </div></section>
+      </div>
+      <div class="col">
+        <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-running.svg" width="16" height="16" alt=""></i><h2>Out of Office Today</h2><a href="#" class="all">View All</a></div>
+          <ul class="people">
+            <li><i class="av">MA</i><div><b>Mariam Ali</b><span>UI Designer</span></div><span class="tag sick"><span>Sick</span></span></li>
+            <li><i class="av">JS</i><div><b>John Smith</b><span>DevOps Eng</span></div><span class="tag annual"><span>Annual</span></span></li>
+            <li><i class="av">TF</i><div><b>Tarek Fahmy</b><span>QA Engineer</span></div><span class="tag casual"><span>Casual</span></span></li>
+            <li><i class="av">YA</i><div><b>Yasmine Adel</b><span>HR Generalist</span></div><span class="tag mat"><span>Maternity</span></span></li>
+            <li><i class="av">LS</i><div><b>Laila Samir</b><span>HR Generalist</span></div><span class="tag annual"><span>Annual</span></span></li>
+          </ul></section>
+        <section class="card"><div class="head"><i class="feat"><img src="assets/dash/t-cake.svg" width="16" height="16" alt=""></i><h2>Upcoming Birthdays</h2></div>
+          <ul class="people">
+            <li><i class="av">MA</i><div><b>Mariam Ali</b> 🎂<span>UI Designer</span></div><em class="now">Today</em></li>
+            <li><i class="av">JS</i><div><b>John Smith</b><span>DevOps Eng</span></div><em>January 14</em></li>
+            <li><i class="av">ON</i><div><b>Omar Nabil</b><span>QA Engineer</span></div><em>January 23</em></li>
+            <li><i class="av">YA</i><div><b>Yasmine Adel</b><span>HR Generalist</span></div><em>February 12</em></li>
+            <li><i class="av">LS</i><div><b>Laila Samir</b><span>HR Generalist</span></div><em>February 23</em></li>
+          </ul></section>
+      </div>
+    </div>
+    <p class="proto">Design prototype with made-up data.</p>
+  </main>
+</div>
+<canvas id="front" aria-hidden="true"></canvas>
+<script src="hat.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
