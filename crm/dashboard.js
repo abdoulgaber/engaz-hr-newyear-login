@@ -1,5 +1,5 @@
 /* Engaz CRM New Year dashboard. No dependencies; hat.js must load first.
-   1 snowfall  2 snow on the help button  3 hat  4 page  5 leads  6 Arabic */
+   1 snowfall  2 snow on the menu floor  3 hat  4 page  5 leads  6 Arabic */
 {
 const $ = id => document.getElementById(id), root = document.documentElement;
 const rand = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -47,36 +47,29 @@ class Snowfall {
 }
 const falls = [
   new Snowfall($('banner-snow'), { count: 57, duration: 7, stars: 7, quiet: document.querySelector('.say') }),
-  new Snowfall($('menu-snow'), { count: 57, duration: 11, color: '#c2d5ff', stars: 9, alpha: y => y < .35 ? 0 : Math.min(1, (y - .35) * 1.8) }), // starts half way down and gathers towards the button
-  new Snowfall($('help-snow'), { count: 18, duration: 3.2, size: [.8, 1.9], alpha: () => .6 })
+  new Snowfall($('menu-snow'), { count: 57, duration: 11, color: '#c2d5ff', stars: 9, alpha: y => y < .35 ? 0 : Math.min(1, (y - .35) * 1.8) }), // starts half way down and gathers towards the floor
 ];
 
-/* ---------- 2 snow that settles on the help button and brushes off ---------- */
-const COL = 2, pile = { cv: $('help-pile'), c: $('help-pile').getContext('2d'), w: 0, h: [], want: [], drip: [], hot: 0 };
-const PATCHES = [[0, .3, 11], [.45, .57, 5], [.7, 1, 13]], TOP = 20; // from, to, height in px
+/* ---------- 2 snow that settles on the floor of the side menu and brushes away ---------- */
+const COL = 2, FLOOR = 52, pile = { cv: $('menu-pile'), c: $('menu-pile').getContext('2d'), w: 0, h: [], want: [], hot: 0 };
 function pileFit() {
-  const w = pile.cv.clientWidth; if (w === pile.w) return; const d = Math.min(devicePixelRatio || 1, 2);
-  pile.w = w; pile.cv.width = w * d; pile.cv.height = 44 * d; pile.c.setTransform(d, 0, 0, d, 0, 0);
-  const n = Math.round(w / COL) + 1; pile.want = new Array(n).fill(0); pile.drip = new Array(n).fill(1.2);
-  for (const [a, b, max] of PATCHES) {
-    const s = Math.max(2, a * (n - 1)), e = Math.min(n - 3, b * (n - 1)), p = rand(0, 6), q = rand(0, 6), lean = rand(.38, .62);
-    for (let i = Math.ceil(s); i <= e; i++) { const u = (i - s) / (e - s), x = (i - s) * COL; pile.want[i] = Math.max(2.4, Math.min(max, w / 14) * Math.sin(Math.PI * u ** (Math.log(.5) / Math.log(lean))) ** .5 * (.74 + .16 * Math.sin(x / 9 + p) + .1 * Math.sin(x / 4.3 + q))) }
-    const c = rand(s + 6, e - 6), k = rand(2.4, 5); for (let i = Math.ceil(s); i <= e; i++) pile.drip[i] += k * Math.exp(-(((i - c) / 2.2) ** 2));
-  }
+  const w = pile.cv.clientWidth; if (w === pile.w) return; const d = Math.min(devicePixelRatio || 1, 2), p = rand(0, 6), q = rand(0, 6);
+  pile.w = w; pile.cv.width = w * d; pile.cv.height = FLOOR * d; pile.c.setTransform(d, 0, 0, d, 0, 0);
+  pile.want = Array.from({ length: Math.round(w / COL) + 1 }, (_, i) => { const x = i * COL, u = x / w; return 17 + 13 * (2 * u - .9) ** 2 + 2.6 * Math.sin(x / 31 + p) + 1.1 * Math.sin(x / 12 + q) }); // higher at the sides, like the login panel
   pile.h = pile.want.map(v => snowing || calm.matches ? v : 0);
 }
 function pileStep(dt) {
-  pileFit(); const { c, h, want, drip } = pile, n = h.length, wet = performance.now() - pile.hot;
+  pileFit(); const { c, h, want } = pile, n = h.length, wet = performance.now() - pile.hot;
   if (wet < 1500) for (let i = 1; i < n; i++) { const d = h[i] - h[i - 1], over = Math.abs(d) - 1.9; if (over > 0) { const m = Math.sign(d) * over * .22; h[i] -= m; h[i - 1] += m } }
-  if (snowing && wet > 2500) for (let i = 0; i < n; i++) h[i] += clamp(want[i] - h[i], -2.4 * dt, .7 * dt);
-  if (!snowing && !calm.matches) for (let i = 0; i < n; i++) h[i] = Math.max(0, h[i] - 14 * dt); // melts when snow is turned off
-  c.clearRect(0, 0, pile.w, 44);
+  if (snowing && wet > 2500) for (let i = 0; i < n; i++) h[i] += clamp(want[i] - h[i], -2.4 * dt, 1.6 * dt);
+  if (!snowing && !calm.matches) for (let i = 0; i < n; i++) h[i] = Math.max(0, h[i] - 30 * dt); // melts when snow is turned off
+  c.clearRect(0, 0, pile.w, FLOOR);
   for (let i = 0; i < n;) {
     if (h[i] < .8) { i++; continue } const s = i; while (i < n && h[i] >= .8) i++; const e = i - 1; if (e - s < 4) continue;
     const up = [], dn = [];
     for (let j = s; j <= e; j++) {
-      const g = Math.min(j - s, e - j) * COL, k = g >= 6 ? 1 : Math.sqrt(1 - (1 - g / 6) ** 2), t = Math.min(j, n - 1 - j) * COL, R = 14, y = TOP + (t < R ? R - Math.sqrt(R * R - (R - t) ** 2) : 0); // hugs the rounded corner
-      up.push([j * COL, y - h[j] * k]); dn.push([j * COL, y + 1 + drip[j] * k * Math.min(1, h[j] / 5)]);
+      const g = Math.min(s ? j - s : 99, e < n - 1 ? e - j : 99) * COL, k = g >= 6 ? 1 : Math.sqrt(1 - (1 - g / 6) ** 2);
+      up.push([j * COL, FLOOR - h[j] * k]); dn.push([j * COL, FLOOR + 6]);
     }
     const trace = dy => { c.beginPath(); up.forEach(([x, y], q) => q ? c.lineTo(x, y + dy) : c.moveTo(x, y + dy)); for (let q = dn.length - 1; q >= 0; q--) c.lineTo(dn[q][0], dn[q][1] + dy); c.closePath() };
     c.save(); trace(0); c.fillStyle = '#bcd1ff'; c.fill(); c.clip(); trace(-3.2); c.fillStyle = '#fff'; c.fill(); c.restore();
@@ -87,8 +80,8 @@ function brush(x, dir, box) {
   const at = x / COL, h = pile.h; let vol = 0;
   for (let i = Math.max(0, Math.ceil(at - 5)); i < Math.min(h.length, at + 5); i++) { const take = h[i] * (1 - Math.abs(i - at) / 8); h[i] -= take; vol += take }
   if (vol < .6) return; pile.hot = performance.now();
-  for (let k = 0; k < 7; k++) { const i = Math.round(at + dir * (5 + k)); if (i > 1 && i < h.length - 2) h[i] = Math.min(15, h[i] + vol * .5 / 7) }
-  if (!calm.matches) for (let q = clamp(vol / 9 + Math.random(), 0, 3) | 0; q > 0 && bits.length < 200; q--) bits.push({ x: box.left + x + rand(-8, 8), y: box.top + TOP - rand(0, 9), vx: dir * rand(10, 110), vy: rand(-90, -15), r: rand(.9, 2.6), age: 0, life: rand(.6, 1.2) });
+  for (let k = 0; k < 7; k++) { const i = Math.round(at + dir * (5 + k)); if (i > 1 && i < h.length - 2) h[i] = Math.min(40, h[i] + vol * .5 / 7) }
+  if (!calm.matches) for (let q = clamp(vol / 9 + Math.random(), 0, 3) | 0; q > 0 && bits.length < 200; q--) bits.push({ x: box.left + x + rand(-8, 8), y: box.bottom - rand(4, 26), vx: dir * rand(10, 110), vy: rand(-90, -15), r: rand(.9, 2.6), age: 0, life: rand(.6, 1.2) });
 }
 
 /* powder is drawn on one full-page canvas that only draws while some is flying */

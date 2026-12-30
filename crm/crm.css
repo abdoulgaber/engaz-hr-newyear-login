@@ -93,15 +93,15 @@ footer p{margin:0}
 .panel{position:relative;isolation:isolate;overflow:hidden;min-height:680px;padding:clamp(40px,8.4vh,84px) 28px 0;border-radius:16px;background:linear-gradient(#0028bd,#003cff 62%);color:#fff;text-align:center}
 .art,.art>*{position:absolute}
 .art{inset:0;z-index:-1;direction:ltr}
-.light{inset:0;opacity:0;background:radial-gradient(60% 46% at 62% 16%,#fff,rgb(190 225 255/.75) 38%,transparent),radial-gradient(58% 70% at 100% 46%,#00a35f,transparent),linear-gradient(#5f93ff,#0a45ff 55%,#00024c);animation:light 3.1s .75s both}
-@keyframes light{0%{opacity:1}48%{opacity:1}to{opacity:0}}
+.light{inset:0;opacity:0;background:radial-gradient(60% 46% at 62% 16%,#fff,rgb(190 225 255/.75) 38%,transparent),radial-gradient(58% 70% at 100% 46%,#00a35f,transparent),linear-gradient(#5f93ff,#0a45ff 55%,#00024c);animation:light 3.6s .6s cubic-bezier(.4,0,.4,1) both}
+@keyframes light{0%,45%{opacity:1}to{opacity:0}}
 .curtain{top:0;left:50%;width:max(170%,900px);aspect-ratio:16/9;transform:translateX(-50%)}
 .curtain svg{width:100%;height:100%;overflow:visible}
-.cloth{fill:#003cff;animation:cloth 1.3s 2.3s both}
+.cloth{fill:#003cff;animation:cloth 1.7s 2s cubic-bezier(.4,0,.4,1) both}
 @keyframes cloth{from{fill:#00024c}}
 .hem{fill:none;stroke:#3d74ff;stroke-width:3}
-.wings{transition:transform 1.3s var(--out);animation:open 1.7s .75s cubic-bezier(.3,0,.1,1) both}
-@keyframes open{from{transform:translateY(3300px)}}
+.wings{transition:transform 1.3s var(--out);animation:open 2.5s .6s cubic-bezier(.45,0,.12,1) both}
+@keyframes open{from{transform:translateY(4000px)}}
 .star{left:50%;top:44%;width:120px;margin:-60px;fill:#fff;overflow:visible;filter:drop-shadow(0 0 10px rgb(170 200 255/.9));opacity:0;animation:star 1.25s cubic-bezier(.4,0,.2,1)}
 @keyframes star{0%{opacity:0;transform:scale(0) rotate(-90deg)}35%,62%{opacity:1;transform:none}88%{opacity:1;transform:scale(.7) rotate(45deg)}to{opacity:0;transform:scale(1.9) rotate(90deg)}}
 .orn{position:absolute;width:3.7%;margin-left:-1.85%;transform-origin:50% 0;animation:in .7s 2.4s both}
@@ -112,17 +112,17 @@ footer p{margin:0}
 #back{inset:0;width:100%;height:100%}
 
 /* the 3D glass logo: the two halves slide together as it rises out of the snow */
-.big{left:50%;bottom:8.5%;width:min(50%,37vh,330px);aspect-ratio:348/314;translate:-50% 0;transform-origin:50% 100%;transition:transform 1.2s var(--out)}
-.half{position:absolute;inset:0;animation:1.3s 2s cubic-bezier(.3,0,.1,1) both}
+.big{left:50%;bottom:8.5%;width:min(58%,42vh,390px);aspect-ratio:348/314;translate:-50% 0;transform-origin:50% 100%;transition:transform 1.2s var(--out)}
+.half{position:absolute;inset:0;animation:1.6s 1.9s cubic-bezier(.22,.8,.2,1) both}
 .half.left{animation-name:hl}.half.right{animation-name:hr}
 @keyframes hl{from{transform:translate(-46%,95%) rotate(-16deg)}}
 @keyframes hr{from{transform:translate(46%,95%) rotate(16deg)}}
 .glass{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lens path{fill:url(#gm);fill-opacity:.9;stroke:#e2ecff;stroke-opacity:.75;stroke-width:2}
-.lens{animation:lens .5s 3.15s both}
+.lens{animation:lens .7s 3s both}
 @keyframes lens{from{opacity:0}}
-.hat{position:absolute;left:-21.5%;top:-30.6%;width:74.7%;aspect-ratio:1;transform-origin:62% 62%}
-.cap{position:absolute;left:57.5%;top:-7%;width:44%;transform:rotate(7deg)}
+.hat{position:absolute;left:-21.9%;top:-37.4%;width:80%;aspect-ratio:1;transform-origin:59% 59%} /* the canvas is larger than the hat, so the swinging tail is never cut */
+.cap{position:absolute;left:62%;top:-5.5%;width:34%;transform:rotate(7deg)}
 .drift{left:50%;bottom:-3%;width:150%;height:29%;max-width:none;translate:-50% 0}
 .done .big{transform:translateY(-26%) scale(1.12)}
 .done .wings{transform:translateY(-190px)}

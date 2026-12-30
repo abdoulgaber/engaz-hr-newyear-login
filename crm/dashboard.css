@@ -50,13 +50,7 @@ nav a:hover{background:rgb(255 255 255/.1);color:#fff}
 nav a[aria-current]{background:var(--blue);color:#fff}
 nav .end{margin-inline-start:auto;width:18px;opacity:.75}
 .sep{margin-top:12px}
-.bottom{padding:20px 16px 20px}
-.help-wrap{position:relative}
-.help{position:relative;display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;border-radius:14px;background:var(--blue);font-size:16px;white-space:nowrap;overflow:hidden;touch-action:pan-y;transition:background .2s}
-.help:hover{background:#1a60ff}
-.help>:not(canvas){position:relative}
-#help-snow{position:absolute;inset:0;width:100%;height:100%}
-#help-pile{position:absolute;left:0;top:-20px;width:100%;height:44px}
+#menu-pile{flex:none;width:100%;height:52px}
 
 /* top bar */
 .page{flex:1}
@@ -84,8 +78,9 @@ header{position:relative;z-index:5;display:flex;align-items:center;gap:12px;heig
 .who{position:relative;margin-inline-start:8px}
 .who summary{list-style:none;border-radius:50%}
 .who summary::-webkit-details-marker{display:none}
-.who>a{position:absolute;inset-inline-end:0;top:46px;padding:12px 18px;background:#fff;border:1px solid var(--line2);border-radius:10px;white-space:nowrap}
-.who>a:hover{background:#f4f7fd}
+.who>div{position:absolute;inset-inline-end:0;top:46px;padding:6px;background:#fff;border:1px solid var(--line2);border-radius:12px;white-space:nowrap}
+.who a{display:block;padding:10px 14px;border-radius:8px}
+.who a:hover{background:#f4f7fd}
 
 main{padding:30px 24px 32px;display:grid;gap:16px}
 .title{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -103,31 +98,30 @@ select.btn{appearance:none;padding-inline:14px 36px;background:#fff url("data:im
 .banner.gone{height:0;margin-bottom:-16px;opacity:0}
 .art,.art>*{position:absolute}
 .art{inset:0;z-index:-1;direction:ltr}
-.light{inset:0;opacity:0;background:radial-gradient(40% 120% at 74% 0,#fff,rgb(190 225 255/.7) 40%,transparent),radial-gradient(40% 130% at 100% 60%,#00a35f,transparent),linear-gradient(90deg,#00024c,#0a45ff 55%,#5f93ff);animation:light 2.4s .2s both}
+.light{inset:0;opacity:0;background:radial-gradient(40% 120% at 74% 0,#fff,rgb(190 225 255/.7) 40%,transparent),radial-gradient(40% 130% at 100% 60%,#00a35f,transparent),linear-gradient(90deg,#00024c,#0a45ff 55%,#5f93ff);animation:light 3s .15s cubic-bezier(.4,0,.4,1) both}
 [dir=rtl] .art{transform:scaleX(-1)}
-[dir=rtl] .big{transform:scaleX(-1)}
+[dir=rtl] :is(.big,#banner-snow){transform:scaleX(-1)}
 @keyframes light{0%,40%{opacity:1}to{opacity:0}}
 .curtain{right:-60px;top:0;width:760px;height:427px;overflow:visible}
-.cloth{fill:#003cff;animation:cloth 1.1s 1.5s both}
+.cloth{fill:#003cff;animation:cloth 1.5s 1.4s cubic-bezier(.4,0,.4,1) both}
 @keyframes cloth{from{fill:#00024c}}
 .hem{fill:none;stroke:#3d74ff;stroke-width:3}
-.wings{animation:open 1.5s .2s cubic-bezier(.3,0,.1,1) both}
+.wings{animation:open 2s .15s cubic-bezier(.45,0,.12,1) both}
 @keyframes open{from{transform:translateY(3000px)}}
 #banner-snow{inset:0;width:100%;height:100%}
-.big{right:226px;bottom:4px;width:158px;aspect-ratio:348/314}
-.half{position:absolute;inset:0;animation:1.2s 1.1s cubic-bezier(.3,0,.1,1) both}
+.big{right:226px;bottom:26px;width:142px;aspect-ratio:348/314}
+.half{position:absolute;inset:0;animation:1.4s 1.1s cubic-bezier(.22,.8,.2,1) both}
 .half.left{animation-name:hl}.half.right{animation-name:hr}
-@keyframes hl{from{transform:translate(-46%,95%) rotate(-16deg)}}
-@keyframes hr{from{transform:translate(46%,95%) rotate(16deg)}}
+@keyframes hl{from{transform:translate(-46%,150%) rotate(-16deg)}}
+@keyframes hr{from{transform:translate(46%,150%) rotate(16deg)}}
 .glass{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lens path{fill:url(#gm);fill-opacity:.9;stroke:#e2ecff;stroke-opacity:.75;stroke-width:2}
 .lens{animation:lens .5s 2.1s both}
 @keyframes lens{from{opacity:0}}
-.hat3{position:absolute;left:-21.5%;top:-30.6%;width:74.7%;aspect-ratio:1;transform-origin:62% 62%;transition:transform .5s var(--out);animation:drop .7s 2.1s var(--out) both}
+.hat3{position:absolute;left:-11.9%;top:-26.3%;width:60%;aspect-ratio:1}
 .hat3 img{position:absolute;inset:0;width:100%}
-@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(12deg)}}
-.cap{position:absolute;left:57.5%;top:-7%;width:44%;transform:rotate(7deg)}
-.drift{right:-8%;bottom:-24px;width:190%;height:116px;max-width:none}
+.cap{position:absolute;left:62%;top:-5.5%;width:34%;transform:rotate(7deg)}
+.drift{right:-8%;bottom:-18px;width:190%;height:80px;max-width:none}
 .say{position:relative;display:grid;align-content:center;gap:8px;height:100%;width:min(52%,560px);padding-inline:34px 0;padding-bottom:22px}
 .say h2{font-size:clamp(28px,2.9vw,42px);line-height:1.1;font-weight:300;letter-spacing:-.03em;text-wrap:balance}
 [lang=ar] .say h2{line-height:1.35}
@@ -182,10 +176,9 @@ bdi{unicode-bidi:isolate;direction:ltr}
 .mini aside{width:84px}
 .mini .top{flex-direction:column;gap:16px;padding:0}
 .mini .logo{width:54px}
-.mini nav a span,.mini nav .end,.mini .help>span{display:none}
-.mini nav a,.mini .help{justify-content:center;padding:0}}
-@media(min-width:1600px){.drift{height:80px;bottom:-18px}}
-@media(max-width:1439px){.navi span{display:none}.navi{width:44px;padding:0}}
+.mini nav a span,.mini nav .end{display:none}
+.mini nav a{justify-content:center;padding:0}}
+@media(max-width:1439px){.metric{grid-template-columns:1fr;gap:6px}.navi span{display:none}.navi{width:44px;padding:0}}
 @media(max-width:1279px){.work span{display:none}.work{width:44px;padding:0}.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:1fr 1fr}}
 @media(max-width:1023px){
 aside{position:fixed;inset-block:0;inset-inline-start:0;z-index:20;visibility:hidden;transform:translateX(-100%);transition:transform .35s var(--out),visibility 0s .35s}
@@ -199,7 +192,7 @@ header{padding:0 14px;gap:4px}.xs,.work,.navi{display:none}.find select{display:
 main{padding:22px 16px}h1{font-size:27px;line-height:34px}
 .picks{width:100%}.pick{flex:1}.pick select{width:100%}
 .banner{height:322px}.say{width:100%;height:auto;padding:24px 56px 0 22px}[dir=rtl] .say{padding:24px 22px 0 56px}.say h2{font-size:29px}
-.big{right:50%;margin-right:-68px;width:136px}.curtain{right:50%;margin-right:-380px}.drift{right:50%;margin-right:-380px;width:760px;height:88px;bottom:-14px}
+.big{right:50%;margin-right:-71px;bottom:22px}.curtain{right:50%;margin-right:-380px}.drift{right:50%;margin-right:-380px;width:760px;height:88px;bottom:-14px}
 .g4{gap:10px}.metric{grid-template-columns:1fr;gap:4px;padding:16px}.metric strong{font-size:34px}
 .list,.best{padding:18px 16px}
 table,tbody,tr,td{display:block}thead{display:none}

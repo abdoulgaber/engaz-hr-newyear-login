@@ -130,16 +130,17 @@ const art = ['body', 'tail'].map(n => { const i = new Image(); i.src = `assets/h
 const hat = { el: $('hat'), c: $('hat').getContext('2d'), x: 0, vx: 0, up: 0, vu: 0, a: 0, va: 0, p: rand(0, 6), over: false };
 const small = EngazHat.logoHat; if (!calm.matches) small.up = -260; // the flat hat on the form's logo, same as on the HR login
 $('hat-hit').onclick = () => { EngazHat.hop(small, 2); powder(small.el.getBoundingClientRect(), 14) };
-const SRC = 840, TOP = 235, POM = 540;
+const PAD = 140, SRC = 840, TOP = 235, POM = 540;
 function hatDraw(h) {
   const w = Math.round(h.el.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!w || !art.every(i => i.complete && i.naturalWidth)) return;
   if (h.el.width !== w) h.el.width = h.el.height = w; else h.c.clearRect(0, 0, w, w);
-  const k = w / SRC, c = h.c, step = 7; c.imageSmoothingQuality = 'high'; c.drawImage(art[0], 0, 0, w, w);
+  const k = w / (SRC + PAD * 2), s = SRC * k, c = h.c, step = 7; c.save(); c.translate(PAD * k, PAD * k); c.imageSmoothingQuality = 'high'; c.drawImage(art[0], 0, 0, s, s);
   for (let y = TOP; y < SRC; y += step) { // bends more towards the pom-pom, which then moves as one piece
     const u = Math.min(1, (y - TOP) / (POM - TOP)), dx = h.x * u * u, dy = -Math.abs(h.x) * u * u * .2;
-    c.drawImage(art[1], 0, y, SRC, step + 1, dx * k, (y + dy) * k, w, (step + 1) * k);
+    c.drawImage(art[1], 0, y, SRC, step + 1, dx * k, (y + dy) * k, s, (step + 1) * k);
   }
-  h.el.style.transform = `translateY(${(h.up * h.el.clientWidth / 260).toFixed(2)}px) rotate(${h.a.toFixed(2)}deg)`;
+  c.restore();
+  h.el.style.transform = `translateY(${(h.up * h.el.clientWidth / 346).toFixed(2)}px) rotate(${h.a.toFixed(2)}deg)`;
 }
 function hop(h, power) { if (calm.matches) return; h.vu = -640 * power; h.va = 70 * power; h.vx -= 620 * power }
 function hatStep(h, dt) {
