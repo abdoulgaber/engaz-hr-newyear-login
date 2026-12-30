@@ -86,6 +86,12 @@ footer{position:relative;z-index:2;display:flex;flex-direction:column;align-item
 .finale.in .ctl{transition-delay:.12s}
 .go{background:var(--green-d);border-color:var(--green-d);color:#fff;text-decoration:none}
 .go:hover{background:#016349}
+.finale .go{opacity:1;transform:none;padding-inline-end:12px;animation:appear .5s .2s var(--out) both}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+.count{position:relative;display:grid;place-items:center;width:28px;height:28px;font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
+.count svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:rgb(255 255 255/.3);stroke-width:2}
+.count .left-t{stroke:#fff;stroke-linecap:round;stroke-dasharray:1;animation:drain 7s linear both}
+@keyframes drain{to{stroke-dashoffset:1}}
 .quiet{border-color:transparent;box-shadow:none;margin-top:-8px}
 #ship{position:fixed;z-index:6;left:0;top:0;width:24px;pointer-events:none}
 .done form{opacity:0}

@@ -192,13 +192,18 @@ function reset() { busy = false; $('login').firstElementChild.textContent = t('l
 
 /* ---------- 5 finale: the A in ENGAZ flies off and draws 2027 with the brand ribbon ---------- */
 const strokes = [...document.querySelectorAll('.yr')].map(el => ({ el, len: el.getTotalLength() })), ship = $('ship'); // "202", then "7"
+const WAIT = 7; // seconds from the start of the ending until the dashboard opens
 let leave = 0;
+function countdown() {
+  const end = performance.now() + WAIT * 1000, show = () => { const s = Math.ceil((end - performance.now()) / 1000); $('count').textContent = Math.max(0, s); if (s <= 0) $('go').click() };
+  clearInterval(leave); leave = setInterval(show, 100); show();
+}
 function finale() {
   const a = $('rocket').getBoundingClientRect(), box = $('finale');
-  document.body.classList.add('done'); box.hidden = false; box.classList.remove('in');
+  document.body.classList.add('done'); box.hidden = false; box.classList.remove('in'); countdown();
   const ink = (s, k) => { s.el.style.strokeDasharray = s.len + ' ' + s.len; s.el.style.strokeDashoffset = s.len * (1 - k); s.el.style.visibility = k ? '' : 'hidden' };
   strokes.forEach(s => ink(s, calm.matches ? 1 : 0));
-  const end = () => { ship.hidden = true; box.classList.add('in'); box.focus({ preventScroll: true }); if (!calm.matches) leave = setTimeout(() => $('go').click(), 2200) }; // moves on by itself, unless motion is reduced
+  const end = () => { ship.hidden = true; box.classList.add('in'); if (!box.contains(document.activeElement)) box.focus({ preventScroll: true }); };
   if (calm.matches) return end();
   $('rocket').style.visibility = 'hidden'; ship.hidden = false;
   const at = (s, d) => { const p = s.el.getPointAtLength(d).matrixTransform(s.el.getScreenCTM()); return [p.x, p.y] };
@@ -220,8 +225,9 @@ function finale() {
     requestAnimationFrame(step);
   })(t0);
 }
-$('go').onclick = () => { clearTimeout(leave); store.set('engaz-lang', lang) };
-$('replay').onclick = () => { clearTimeout(leave); document.body.classList.remove('done'); $('finale').hidden = true; $('rocket').style.visibility = ''; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
+$('go').onclick = () => { clearInterval(leave); store.set('engaz-lang', lang) };
+addEventListener('pageshow', e => { if (e.persisted && busy) $('replay').click() }); // browser Back from the dashboard returns to a clean form
+$('replay').onclick = () => { clearInterval(leave); document.body.classList.remove('done'); $('finale').hidden = true; $('rocket').style.visibility = ''; pass.value = ''; ledges.forEach(l => { l.key = '' }); reset(); email.focus() };
 
 addEventListener('resize', size);
 paintCopy(); size(); ready(); requestAnimationFrame(frame);

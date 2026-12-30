@@ -27,7 +27,7 @@ python3 -m http.server 8000
 - The Santa hat on the logo hops on hover, and shakes off snow on click
 - The hanging ornaments swing when the cursor passes
 - The snowflake button turns the snow off and remembers the choice
-- After login, the "A" in the wordmark draws 2027 as a ribbon, then the dashboard opens
+- After login, the "A" in the wordmark draws 2027 as a ribbon, then the dashboard opens. The button counts down 7 seconds (`WAIT` in `winter.js`, `drain` in `winter.css`), and a click skips the wait
 - Snow falls in the dashboard banner and down the side menu, and settles on the Need Help button, where it brushes off
 - Visitors with reduced motion turned on get a still version
 
