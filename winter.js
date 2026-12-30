@@ -116,7 +116,6 @@ function frame(now) {
   for (const b of bits) {
     b.vx *= 1 - dt * 2.2; b.vy = Math.min(150, b.vy + 420 * dt); b.x += b.vx * dt; b.y += b.vy * dt;
     const k = Math.min(1, (b.life - b.age) * 3); if (b.r * k < .5) continue;
-    if (b.c) { front.save(); front.translate(b.x, b.y); front.rotate(b.a + b.age * 7); front.fillStyle = b.c; front.fillRect(-b.r * k, -b.r * k * .5, b.r * 2 * k, b.r * k); front.restore(); continue }
     front.beginPath(); front.arc(b.x, b.y, b.r * k, 0, 6.3); front.fill(); front.stroke();
   }
   if (!calm.matches) { orns.forEach(o => swing(o, dt)); hats.forEach(h => hatStep(h, dt, clock)) }
@@ -134,7 +133,7 @@ function brush(l, x, dir, speed) { // the cursor ploughs: some snow piles up ahe
 addEventListener('pointermove', e => {
   const dx = e.clientX - mouse.x, fresh = Math.abs(dx) > 400; mouse.x = e.clientX; mouse.y = e.clientY; if (fresh) return;
   mouse.vx = clamp(mouse.vx + dx * 6, -500, 500);
-  for (const h of hats) { const b = h.el.getBoundingClientRect(), over = mouse.x > b.left && mouse.x < b.right && mouse.y > b.top && mouse.y < b.bottom; if (over && !h.over) hop(h, 1.6); if (over) h.tvx += dx * 26; h.over = over }
+  for (const h of hats) { const b = h.el.getBoundingClientRect(), over = mouse.x > b.left && mouse.x < b.right && mouse.y > b.top && mouse.y < b.bottom; if (over && !h.over) hop(h, h === logoHat ? 1.6 : .8); if (over) h.tvx += dx * 26; h.over = over }
   if (done() || !dx) return;
   for (const l of ledges) if (l.box && mouse.y > l.box.top - 18 && mouse.y < l.box.top + (l.id === 'login' ? 26 : 9) && mouse.x > l.box.left - 8 && mouse.x < l.box.right + 8) {
     const n = Math.max(1, Math.ceil(Math.abs(dx) / 5)); for (let s = n - 1; s >= 0; s--) brush(l, mouse.x - dx * s / n, Math.sign(dx), Math.abs(dx) * 14);
@@ -157,13 +156,12 @@ function swing(o, dt) {
   o.v += (-o.a * 22 - o.v * 1.1 + Math.sin(clock * .8 + o.p) * 12) * dt; o.a = clamp(o.a + o.v * dt, -50, 50); o.el.style.transform = `rotate(${o.a}deg)`;
 }
 
-/* the party hat lives in hat.js, shared with the dashboard */
-const { hats, hop, hatStep } = EngazHat;
-const logoHat = hats[0];
-$('hat-hit').onclick = () => { hop(logoHat, 2.2); confetti() };
-function confetti() {
-  if (calm.matches) return; const b = logoHat.el.getBoundingClientRect(), x = b.left + b.width * .35, y = b.top + 4;
-  for (let i = 0; i < 26; i++) bits.push({ x, y, vx: rand(-190, 190), vy: rand(-250, -70), r: rand(2, 3.6), age: 0, life: rand(.9, 1.6), c: ['#f6b93b', '#029873', '#21CFA9', '#ffe08a'][i % 4], a: rand(0, 6) });
+/* the hats live in hat.js, shared with the dashboard */
+const { hats, logoHat, hop, hatStep } = EngazHat;
+$('hat-hit').onclick = () => { hop(logoHat, 2.2); shake() };
+function shake() { // a click shakes a little snow off the hat
+  if (calm.matches) return; const b = logoHat.el.getBoundingClientRect();
+  for (let i = 0; i < 22; i++) bits.push({ x: rand(b.left, b.right), y: rand(b.top, b.bottom), vx: rand(-120, 120), vy: rand(-170, -30), r: rand(1.2, 3), age: 0, life: rand(.8, 1.5) });
 }
 if (!calm.matches) { logoHat.up = -260; logoHat.el.classList.add('drop') } // it drops onto the logo when the page opens
 

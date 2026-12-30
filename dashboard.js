@@ -91,7 +91,7 @@ function brush(x, dir, box) {
   if (!calm.matches) for (let q = clamp(vol / 9 + Math.random(), 0, 3) | 0; q > 0 && bits.length < 200; q--) bits.push({ x: box.left + x + rand(-8, 8), y: box.top + TOP - rand(0, 9), vx: dir * rand(10, 110), vy: rand(-90, -15), r: rand(.9, 2.6), age: 0, life: rand(.6, 1.2) });
 }
 
-/* powder and confetti share one full-page canvas that only draws while something is flying */
+/* powder is drawn on one full-page canvas that only draws while some is flying */
 const front = $('front'), fx = front.getContext('2d'); let bits = [], dirty = false;
 function size() { const d = Math.min(devicePixelRatio || 1, 2); front.width = innerWidth * d; front.height = innerHeight * d; fx.setTransform(d, 0, 0, d, 0, 0) }
 function drawBits(dt) {
@@ -99,17 +99,16 @@ function drawBits(dt) {
   bits = bits.filter(b => (b.age += dt) < b.life); fx.lineWidth = 1; fx.strokeStyle = '#7cc8b3';
   for (const b of bits) {
     b.vx *= 1 - dt * 2.2; b.vy = Math.min(150, b.vy + 420 * dt); b.x += b.vx * dt; b.y += b.vy * dt; const k = Math.min(1, (b.life - b.age) * 3), r = b.r * k; if (r < .4) continue;
-    if (b.c) { fx.save(); fx.translate(b.x, b.y); fx.rotate(b.a + b.age * 7); fx.fillStyle = b.c; fx.fillRect(-r, -r / 2, r * 2, r); fx.restore() }
-    else { fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(b.x, b.y, r, 0, 6.3); fx.fill(); fx.stroke() }
+    fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(b.x, b.y, r, 0, 6.3); fx.fill(); fx.stroke()
   }
 }
 
 /* ---------- 3 hat ---------- */
-const { hats: [hat], hop, hatStep } = EngazHat;
+const { logoHat: hat, hop, hatStep } = EngazHat;
 if (!calm.matches) hat.up = -260;
 $('hat-hit').onclick = () => {
   hop(hat, 2.2); if (calm.matches) return; const b = hat.el.getBoundingClientRect();
-  for (let i = 0; i < 26; i++) bits.push({ x: b.left + b.width * .35, y: b.top + 4, vx: rand(-60, 240), vy: rand(-160, -40), r: rand(1.8, 3.2), age: 0, life: rand(.9, 1.6), c: ['#f6b93b', '#029873', '#21CFA9', '#ffe08a'][i % 4], a: rand(0, 6) });
+  for (let i = 0; i < 20; i++) bits.push({ x: rand(b.left, b.right), y: rand(b.top, b.bottom), vx: rand(-60, 130), vy: rand(-90, -20), r: rand(1, 2.4), age: 0, life: rand(.8, 1.4) }); // a click shakes a little snow off
 };
 addEventListener('pointermove', e => {
   const dx = e.clientX - mouse.x, fresh = Math.abs(dx) > 400; mouse.x = e.clientX; mouse.y = e.clientY; if (fresh) return;

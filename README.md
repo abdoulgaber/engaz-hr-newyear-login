@@ -1,6 +1,6 @@
 # engaz-hr-newyear-login
 
-New Year theme for the Engaz HR login page and dashboard. This is a design prototype: it is not connected to real login, nothing typed into it is sent, and all dashboard data is made up.
+Christmas and New Year theme for the Engaz HR login page and dashboard. This is a design prototype: it is not connected to real login, nothing typed into it is sent, and all dashboard data is made up.
 
 Plain HTML, CSS and JavaScript. No libraries and no build step.
 
@@ -18,13 +18,13 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html`, `winter.css`, `winter.js` | Login: copy (English and Arabic), snow, form and the 2027 ending |
 | `dashboard.html`, `dashboard.css`, `dashboard.js` | Dashboard: layout, banner, snowfall and Arabic copy |
-| `hat.js` | The party hat, shared by both pages |
+| `hat.js` | The Santa hats, shared by both pages |
 | `assets/` | Logo, illustrations, ribbons and ornaments; `assets/dash/` holds the dashboard icons from Figma |
 
 ## What it does
 
 - Snow patches on both fields and the Login button brush away with a cursor or a finger, then slowly build back
-- The party hat on the logo hops on hover, and pops confetti on click
+- The Santa hat on the logo hops on hover, and shakes off snow on click
 - The hanging ornaments swing when the cursor passes
 - The snowflake button turns the snow off and remembers the choice
 - After login, the "A" in the wordmark draws 2027 as a ribbon, then the dashboard opens
@@ -43,6 +43,6 @@ python3 -m http.server 8000
 - [ ] Get brand sign-off on the hat on the logo
 - [ ] Check text contrast on the Login and Need Help buttons
 - [ ] Remember per person when the dashboard banner is closed. The spot is marked `PRODUCTION:` in `dashboard.js`
-- [ ] Decide when the party hat and ornaments come down
+- [ ] Decide when the hats and ornaments come down
 
-To remove the hat, delete the `<svg class="hat">` element and `#hat-hit` in `index.html`, then the hat code in `winter.js`.
+To remove the hats, delete the `<svg class="hat">` elements and `#hat-hit` in both HTML files, then `hat.js` and the code that calls it.
