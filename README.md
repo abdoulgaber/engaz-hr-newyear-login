@@ -1,6 +1,6 @@
-# engaz-hr-christmas-login
+# engaz-hr-newyear-login
 
-Christmas and New Year theme for the Engaz HR login page. This is a design prototype: it is not connected to real login, and nothing typed into it is sent.
+New Year theme for the Engaz HR login page. This is a design prototype: it is not connected to real login, and nothing typed into it is sent.
 
 Plain HTML, CSS and JavaScript. No libraries and no build step.
 
