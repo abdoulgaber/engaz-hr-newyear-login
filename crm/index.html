@@ -1,67 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Engaz CRM New Year login prototype</title>
-<meta name="claude:search" content="Interactive design prototype of a festive login page for Engaz CRM. Two midnight curtain wings open onto a bright blue stage with snow drifts. The two glass halves of the CRM logo stand in the snow on either side of the form, one in a plush Santa hat. Snow brushes off the fields, and logging in slides the halves together into the logo with the number 27. Dark and light themes, English and Arabic. It sends no data.">
+<meta name="claude:search" content="Interactive design prototype of a festive login page for Engaz CRM. Form on the left, blue panel on the right. A midnight curtain in the panel opens from bottom to top, flat snow falls inside, and the two halves of the CRM logo stand in the snow, one in a red Santa hat. Logging in slides them together with the number 27. English and Arabic. It sends no data.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;800&family=Montserrat:wght@400&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Montserrat:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="crm.css">
-<script>try{if(localStorage.getItem('engaz-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 </head>
 <body>
-<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
-  <!-- the two halves of the CRM mark, drawn from the logo file -->
-  <path id="pl" d="M97 4 248 157 97 310A172.4 172.4 0 0 1 97 4Z"/>
-  <path id="pr" d="M251 4 100 157 251 310A172.4 172.4 0 0 0 251 4Z"/>
-  <clipPath id="cl"><use href="#pl"/></clipPath><clipPath id="cr"><use href="#pr"/></clipPath>
-  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5dff"/><stop offset=".34" stop-color="#0a4dff"/><stop offset=".6" stop-color="#003bdb"/><stop offset="1" stop-color="#2468ff"/></linearGradient>
-  <linearGradient id="gr" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#e2edff"/><stop offset=".42" stop-color="#bcd3ff"/><stop offset=".68" stop-color="#8fb3ff"/><stop offset="1" stop-color="#c3d8ff"/></linearGradient>
-  <linearGradient id="el" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0ff"/><stop offset=".45" stop-color="#7ea8ff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
-  <linearGradient id="er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
-  <radialGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <g id="half-l"><use href="#pl" x="9" y="7" fill="#00139a"/><use href="#pl" x="4.5" y="3.5" fill="#0a37d8"/><use href="#pl" fill="url(#gl)"/><g clip-path="url(#cl)"><ellipse cx="60" cy="70" rx="90" ry="120" fill="url(#sh)" opacity=".55"/><ellipse cx="140" cy="300" rx="120" ry="60" fill="url(#sh)" opacity=".5"/><use href="#pl" fill="none" stroke="url(#el)" stroke-width="5"/></g></g>
-  <g id="half-r"><use href="#pr" x="-7" y="7" fill="#4f82f5" opacity=".75"/><use href="#pr" fill="url(#gr)" opacity=".8"/><g clip-path="url(#cr)"><ellipse cx="268" cy="240" rx="70" ry="70" fill="url(#sh)"/><ellipse cx="250" cy="60" rx="90" ry="70" fill="url(#sh)" opacity=".8"/><use href="#pr" fill="none" stroke="url(#er)" stroke-width="5"/></g></g>
-  <g id="mini-l"><use href="#pl" fill="url(#gl)"/><g clip-path="url(#cl)"><use href="#pl" class="rim" fill="none" stroke-width="9"/></g></g>
-  <g id="mini-r"><use href="#pr" fill="url(#gr)" opacity=".86"/></g>
-</defs></svg>
-
-<div class="stage" aria-hidden="true">
-  <div class="dome"></div>
-  <svg class="wings" viewBox="0 0 1920 1080">
-    <g class="wing wl"><path class="cloth" d="M1858-2000 725.6 0C555.7 300.2 303 548.3 0 713.5L-2000 1804V-2000Z"/><path class="hem" d="M1858-2000 725.6 0C555.7 300.2 303 548.3 0 713.5L-2000 1804"/></g>
-    <g class="wing wr"><path class="cloth" d="M62-2000 1194.4 0C1364.3 300.2 1617 548.3 1920 713.5L3920 1804V-2000Z"/><path class="hem" d="M62-2000 1194.4 0C1364.3 300.2 1617 548.3 1920 713.5L3920 1804"/></g>
-  </svg>
-  <div class="hang">
-    <i class="orn o1"><b></b><img src="assets/bauble-red.webp" alt=""></i>
-    <i class="orn o2"><b></b><img src="assets/bauble-frost.webp" alt=""></i>
-    <i class="orn o3"><b></b><img src="assets/bauble-blue.webp" alt=""></i>
-  </div>
-</div>
-<canvas id="back" aria-hidden="true"></canvas>
-
-<div class="scene" aria-hidden="true">
-  <div class="half" id="left"><svg class="glass" viewBox="0 0 348 314"><use href="#half-l"/></svg><canvas class="hat" data-hat></canvas></div>
-  <div class="half" id="right"><svg class="glass" viewBox="0 0 348 314"><use href="#half-r"/></svg><img class="cap" src="assets/cap.webp" alt=""></div>
-  <div class="half" id="seal"><svg class="glass" viewBox="0 0 348 314"><path class="gem" d="M174 82 249 157 174 232 99 157Z"/><text x="174" y="178" text-anchor="middle">27</text></svg></div>
-  <img class="drift" src="assets/drift.webp" alt="">
-</div>
-
-<header>
-  <button type="button" class="pill" id="snow"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path id="ic" d="M0-8.5V8.5M-2.6-7.4 0-4.9 2.6-7.4M-2.6 7.4 0 4.9 2.6 7.4"/><use href="#ic" transform="rotate(60)"/><use href="#ic" transform="rotate(120)"/></svg></button>
-  <button type="button" class="pill" id="theme"><svg viewBox="0 0 20 20" aria-hidden="true"><g class="sun"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v1.6M10 16.6v1.6M1.8 10h1.6M16.6 10h1.6M4.2 4.2l1.1 1.1M14.7 14.7l1.1 1.1M4.2 15.8l1.1-1.1M14.7 5.3l1.1-1.1"/></g><path class="moon" d="M16.8 12.1A7.2 7.2 0 0 1 7.9 3.2a7.2 7.2 0 1 0 8.9 8.9Z"/></svg></button>
-  <button type="button" class="pill txt" id="lang"></button>
-</header>
-
+<div class="wash" aria-hidden="true"></div>
 <main>
-  <form id="form" novalidate>
+  <section class="side">
+    <header>
+      <button type="button" class="ctl sq" id="snow"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path id="ic" d="M0-8.5V8.5M-2.6-7.4 0-4.9 2.6-7.4M-2.6 7.4 0 4.9 2.6 7.4"/><use href="#ic" transform="rotate(60)"/><use href="#ic" transform="rotate(120)"/></svg></button>
+      <button type="button" class="ctl" id="lang"></button>
+    </header>
+    <div class="mid">
     <div class="logo" id="logo" role="img" aria-label="Engaz CRM">
-      <span class="mark"><svg class="glass" viewBox="0 0 348 314" aria-hidden="true"><use href="#mini-l"/><use href="#mini-r"/><path class="gem" d="M174 82 249 157 174 232 99 157Z"/><text x="174" y="180" text-anchor="middle">27</text></svg><canvas class="hat" data-hat="logo" aria-hidden="true"></canvas><img class="cap" src="assets/cap.webp" alt=""></span>
+      <svg class="mark" viewBox="0 0 348 314" aria-hidden="true"><defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4dff"/><stop offset=".35" stop-color="#0a4dff"/><stop offset=".6" stop-color="#003ddb"/><stop offset="1" stop-color="#1a60ff"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#c9dcff"/><stop offset=".4" stop-color="#bcd3ff"/><stop offset=".68" stop-color="#98b9ff"/><stop offset="1" stop-color="#b9d1ff"/></linearGradient>
+        <path id="pl" d="M97 4 248 157 97 310A172.4 172.4 0 0 1 97 4Z"/><path id="pr" d="M251 4 100 157 251 310A172.4 172.4 0 0 0 251 4Z"/>
+        <clipPath id="cl"><use href="#pl"/></clipPath><clipPath id="cr"><use href="#pr"/></clipPath></defs>
+        <use href="#pl" fill="url(#gl)"/><use href="#pr" fill="url(#gr)" opacity=".88"/><path fill="#7ba4ff" d="M174 82 249 157 174 232 99 157Z"/><text x="174" y="179" text-anchor="middle">27</text><g transform="translate(-89 -86) scale(.42)"><g data-hat="logo" data-size="small"></g></g></svg>
       <svg class="word" id="word" viewBox="0 0 293.5 140" aria-hidden="true"><path d="M 14.914 16.773 L 14.98 31.015 L 40.925 31.015 L 40.925 43.523 L 14.976 43.523 L 14.886 57.812 C 14.886 58.003 14.957 58.164 15.085 58.3 C 15.222 58.437 15.386 58.503 15.578 58.503 L 48.867 58.503 L 48.867 71.011 L 15.578 71.011 C 12.05 71.011 8.73 69.64 6.242 67.144 C 3.746 64.648 2.375 61.332 2.378 57.804 L 2.406 16.761 C 2.414 9.492 8.332 3.574 15.605 3.574 L 48.906 3.574 L 48.906 16.082 L 15.605 16.082 C 15.226 16.082 14.914 16.39 14.914 16.773"/><path d="M 70.156 71.011 L 57.648 71.011 L 57.648 16.015 C 57.648 8.734 63.57 2.816 70.847 2.816 L 71.035 2.816 C 76.554 2.816 81.539 6.296 83.433 11.484 L 100.183 58.796 C 100.281 59.066 100.542 59.25 100.832 59.25 L 101.148 59.25 C 101.531 59.25 101.839 58.937 101.839 58.558 L 101.839 3.57 L 114.347 3.57 L 114.347 58.558 C 114.347 65.835 108.425 71.757 101.148 71.757 L 100.832 71.757 C 95.312 71.757 90.328 68.273 88.433 63.089 L 71.683 15.777 C 71.585 15.507 71.324 15.32 71.035 15.32 L 70.847 15.32 C 70.468 15.32 70.156 15.632 70.156 16.015 Z M 70.156 71.011"/><path d="M 166.785 71.011 L 154.109 71.011 C 136.593 71.011 122.347 56.761 122.347 39.246 L 122.347 35.335 C 122.347 17.82 136.593 3.574 154.109 3.574 L 172.839 3.574 L 172.839 16.082 L 154.109 16.082 C 143.492 16.082 134.851 24.718 134.851 35.335 L 134.851 39.246 C 134.851 49.863 143.492 58.503 154.109 58.503 L 166.785 58.503 C 167.226 58.503 167.582 58.144 167.582 57.707 L 167.582 45.359 C 167.582 44.917 167.226 44.562 166.785 44.562 L 148.519 44.562 L 148.519 32.054 L 166.785 32.054 C 174.121 32.054 180.089 38.023 180.089 45.359 L 180.089 57.707 C 180.089 65.042 174.121 71.011 166.785 71.011"/><path d="M 290.722 71.011 L 253.281 71.011 C 246.003 71.011 240.082 65.089 240.082 57.812 C 240.082 54.101 241.656 50.542 244.398 48.05 L 277.96 17.5 C 278.105 17.371 278.187 17.183 278.187 16.988 L 278.187 16.773 C 278.187 16.39 277.875 16.082 277.496 16.082 L 240.082 16.082 L 240.082 3.574 L 277.496 3.574 C 284.773 3.574 290.695 9.496 290.695 16.773 L 290.695 16.988 C 290.695 20.699 289.121 24.257 286.378 26.75 L 252.816 57.3 C 252.671 57.429 252.589 57.617 252.589 57.812 C 252.589 58.191 252.902 58.503 253.281 58.503 L 290.722 58.503 Z M 290.722 71.011"/><g class="rocket"><path d="M 225.464 71.062 C 224.05 64.984 220.593 60.527 219.589 59.328 C 220.496 55.781 224.726 36.832 210.671 18.945 L 210.07 18.175 L 209.464 18.945 C 195.41 36.832 199.64 55.781 200.55 59.328 C 199.546 60.527 196.085 64.984 194.675 71.062 L 188.074 71.062 L 188.074 44.679 C 188.074 19.667 206.863 4.144 210.07 1.675 C 213.277 4.144 232.062 19.667 232.062 44.679 L 232.062 71.062 Z M 225.464 71.062"/><path class="flame" d="M 219.292 71.035 L 210.046 80.597 L 200.812 71.035 C 200.832 71.003 204.468 65.433 210.046 65.433 C 215.636 65.433 219.269 71.003 219.292 71.035"/></g><text x="-2" y="135" textLength="141">CRM</text></svg>
       <span id="hat-hit"></span>
     </div>
+    <form id="form" novalidate>
     <h1 data-t="title">Welcome back</h1>
     <p class="sub" data-t="sub">Log in to your Engaz CRM account.</p>
 
@@ -86,19 +54,39 @@
       <a href="#forgot" id="forgot" data-t="forgot">Forgot password?</a>
     </div>
     <button type="submit" id="login"><span data-t="login">Log in</span></button>
-  </form>
+    </form>
+    <div class="finale" id="finale" hidden tabindex="-1">
+      <h2 data-t="hny">Happy New Year. You're in!</h2>
+      <p class="sub" data-t="done">This is where your CRM opens.</p>
+      <button type="button" class="ctl" id="replay" data-t="replay">Back to login</button>
+    </div>
+    </div>
+    <footer><p class="by"><span data-t="by">Created by</span> <svg viewBox="0 0 293.5 82.5" role="img" aria-label="Engaz"><path d="M 14.914 16.773 L 14.98 31.015 L 40.925 31.015 L 40.925 43.523 L 14.976 43.523 L 14.886 57.812 C 14.886 58.003 14.957 58.164 15.085 58.3 C 15.222 58.437 15.386 58.503 15.578 58.503 L 48.867 58.503 L 48.867 71.011 L 15.578 71.011 C 12.05 71.011 8.73 69.64 6.242 67.144 C 3.746 64.648 2.375 61.332 2.378 57.804 L 2.406 16.761 C 2.414 9.492 8.332 3.574 15.605 3.574 L 48.906 3.574 L 48.906 16.082 L 15.605 16.082 C 15.226 16.082 14.914 16.39 14.914 16.773"/><path d="M 70.156 71.011 L 57.648 71.011 L 57.648 16.015 C 57.648 8.734 63.57 2.816 70.847 2.816 L 71.035 2.816 C 76.554 2.816 81.539 6.296 83.433 11.484 L 100.183 58.796 C 100.281 59.066 100.542 59.25 100.832 59.25 L 101.148 59.25 C 101.531 59.25 101.839 58.937 101.839 58.558 L 101.839 3.57 L 114.347 3.57 L 114.347 58.558 C 114.347 65.835 108.425 71.757 101.148 71.757 L 100.832 71.757 C 95.312 71.757 90.328 68.273 88.433 63.089 L 71.683 15.777 C 71.585 15.507 71.324 15.32 71.035 15.32 L 70.847 15.32 C 70.468 15.32 70.156 15.632 70.156 16.015 Z M 70.156 71.011"/><path d="M 166.785 71.011 L 154.109 71.011 C 136.593 71.011 122.347 56.761 122.347 39.246 L 122.347 35.335 C 122.347 17.82 136.593 3.574 154.109 3.574 L 172.839 3.574 L 172.839 16.082 L 154.109 16.082 C 143.492 16.082 134.851 24.718 134.851 35.335 L 134.851 39.246 C 134.851 49.863 143.492 58.503 154.109 58.503 L 166.785 58.503 C 167.226 58.503 167.582 58.144 167.582 57.707 L 167.582 45.359 C 167.582 44.917 167.226 44.562 166.785 44.562 L 148.519 44.562 L 148.519 32.054 L 166.785 32.054 C 174.121 32.054 180.089 38.023 180.089 45.359 L 180.089 57.707 C 180.089 65.042 174.121 71.011 166.785 71.011"/><path d="M 290.722 71.011 L 253.281 71.011 C 246.003 71.011 240.082 65.089 240.082 57.812 C 240.082 54.101 241.656 50.542 244.398 48.05 L 277.96 17.5 C 278.105 17.371 278.187 17.183 278.187 16.988 L 278.187 16.773 C 278.187 16.39 277.875 16.082 277.496 16.082 L 240.082 16.082 L 240.082 3.574 L 277.496 3.574 C 284.773 3.574 290.695 9.496 290.695 16.773 L 290.695 16.988 C 290.695 20.699 289.121 24.257 286.378 26.75 L 252.816 57.3 C 252.671 57.429 252.589 57.617 252.589 57.812 C 252.589 58.191 252.902 58.503 253.281 58.503 L 290.722 58.503 Z M 290.722 71.011"/><g class="rocket"><path d="M 225.464 71.062 C 224.05 64.984 220.593 60.527 219.589 59.328 C 220.496 55.781 224.726 36.832 210.671 18.945 L 210.07 18.175 L 209.464 18.945 C 195.41 36.832 199.64 55.781 200.55 59.328 C 199.546 60.527 196.085 64.984 194.675 71.062 L 188.074 71.062 L 188.074 44.679 C 188.074 19.667 206.863 4.144 210.07 1.675 C 213.277 4.144 232.062 19.667 232.062 44.679 L 232.062 71.062 Z M 225.464 71.062"/><path class="flame" d="M 219.292 71.035 L 210.046 80.597 L 200.812 71.035 C 200.832 71.003 204.468 65.433 210.046 65.433 C 215.636 65.433 219.269 71.003 219.292 71.035"/></g></svg></p>
+      <p class="proto" dir="ltr">Design prototype. Nothing you type is sent.</p></footer>
+  </section>
+
+  <section class="panel" id="panel">
+    <div class="art" aria-hidden="true">
+      <div class="dome"></div>
+      <div class="curtain">
+        <svg viewBox="0 0 1920 1080"><g class="wings"><path class="cloth" d="M1858-2000 725.6 0C555.7 300.2 303 548.3 0 713.5L-2000 1804V-2000Z"/><path class="cloth" d="M62-2000 1194.4 0C1364.3 300.2 1617 548.3 1920 713.5L3920 1804V-2000Z"/><path class="hem" d="M960-414.4 725.6 0C555.7 300.2 303 548.3 0 713.5L-2000 1804M960-414.4 1194.4 0C1364.3 300.2 1617 548.3 1920 713.5L3920 1804"/></g></svg>
+        <i class="orn o1"><b></b><img src="assets/bauble-white.webp" alt=""></i>
+        <i class="orn o2"><b></b><img src="assets/bauble-red.webp" alt=""></i>
+      </div>
+      <canvas id="back"></canvas>
+      <svg class="scene" viewBox="-80 -10 840 470">
+        <g id="left"><use href="#pl" fill="#2f74ff"/><g clip-path="url(#cl)"><path fill="#0f56f5" d="M-20 196C70 168 150 214 270 176V330H-20Z"/></g><use href="#pl" class="line"/><g transform="translate(-89 -86) scale(.42)"><g data-hat="logo" data-size="big"></g></g></g>
+        <g id="right"><use href="#pr" fill="#dbe7ff"/><g clip-path="url(#cr)"><path fill="#b4ceff" d="M80 190C170 160 260 214 360 176V330H80Z"/></g><use href="#pr" class="line"/><path class="snowcap" d="M196 34C202 0 236-24 262-14C304 0 336 44 346 92C349 108 341 118 333 112C325 106 327 92 318 84C308 77 301 88 292 80C283 71 286 58 274 51C262 45 254 58 243 50C234 43 226 39 215 46C204 53 192 48 196 34Z"/><path class="capshade" d="M207 42C218 30 232 36 243 42C255 47 262 36 275 42C288 49 288 62 295 71C303 78 309 68 319 75C329 83 328 94 335 103C329 74 312 40 288 22"/></g>
+        <g id="seal"><path class="gem" d="M174 82 249 157 174 232 99 157Z"/><text x="174" y="180" text-anchor="middle">27</text></g>
+      </svg>
+      <svg class="drift" viewBox="0 0 1000 260" preserveAspectRatio="none"><path fill="#a9c6ff" d="M0 66C90 22 190 34 290 96S480 176 590 128S820 10 1000 58V260H0Z"/><path fill="#fff" d="M0 104C110 58 220 92 330 146S560 196 680 150S880 70 1000 112V260H0Z"/><path fill="#dce8ff" d="M0 190C140 150 260 204 400 214S700 182 1000 204V260H0Z"/></svg>
+    </div>
+    <h2 class="head" data-t="head">The simplest way to manage your company leads</h2>
+    <p class="lead" data-t="lead">Sign in to explore the changes we've made.</p>
+  </section>
 </main>
-
-<section class="finale" id="finale" hidden tabindex="-1">
-  <h2 data-t="hny">Happy New Year. You're in!</h2>
-  <button type="button" class="again" id="replay" data-t="replay">Back to login</button>
-</section>
-
-<footer><p class="by"><span data-t="by">Created by</span> <svg viewBox="0 0 293.5 82.5" role="img" aria-label="Engaz"><path d="M 14.914 16.773 L 14.98 31.015 L 40.925 31.015 L 40.925 43.523 L 14.976 43.523 L 14.886 57.812 C 14.886 58.003 14.957 58.164 15.085 58.3 C 15.222 58.437 15.386 58.503 15.578 58.503 L 48.867 58.503 L 48.867 71.011 L 15.578 71.011 C 12.05 71.011 8.73 69.64 6.242 67.144 C 3.746 64.648 2.375 61.332 2.378 57.804 L 2.406 16.761 C 2.414 9.492 8.332 3.574 15.605 3.574 L 48.906 3.574 L 48.906 16.082 L 15.605 16.082 C 15.226 16.082 14.914 16.39 14.914 16.773"/><path d="M 70.156 71.011 L 57.648 71.011 L 57.648 16.015 C 57.648 8.734 63.57 2.816 70.847 2.816 L 71.035 2.816 C 76.554 2.816 81.539 6.296 83.433 11.484 L 100.183 58.796 C 100.281 59.066 100.542 59.25 100.832 59.25 L 101.148 59.25 C 101.531 59.25 101.839 58.937 101.839 58.558 L 101.839 3.57 L 114.347 3.57 L 114.347 58.558 C 114.347 65.835 108.425 71.757 101.148 71.757 L 100.832 71.757 C 95.312 71.757 90.328 68.273 88.433 63.089 L 71.683 15.777 C 71.585 15.507 71.324 15.32 71.035 15.32 L 70.847 15.32 C 70.468 15.32 70.156 15.632 70.156 16.015 Z M 70.156 71.011"/><path d="M 166.785 71.011 L 154.109 71.011 C 136.593 71.011 122.347 56.761 122.347 39.246 L 122.347 35.335 C 122.347 17.82 136.593 3.574 154.109 3.574 L 172.839 3.574 L 172.839 16.082 L 154.109 16.082 C 143.492 16.082 134.851 24.718 134.851 35.335 L 134.851 39.246 C 134.851 49.863 143.492 58.503 154.109 58.503 L 166.785 58.503 C 167.226 58.503 167.582 58.144 167.582 57.707 L 167.582 45.359 C 167.582 44.917 167.226 44.562 166.785 44.562 L 148.519 44.562 L 148.519 32.054 L 166.785 32.054 C 174.121 32.054 180.089 38.023 180.089 45.359 L 180.089 57.707 C 180.089 65.042 174.121 71.011 166.785 71.011"/><path d="M 290.722 71.011 L 253.281 71.011 C 246.003 71.011 240.082 65.089 240.082 57.812 C 240.082 54.101 241.656 50.542 244.398 48.05 L 277.96 17.5 C 278.105 17.371 278.187 17.183 278.187 16.988 L 278.187 16.773 C 278.187 16.39 277.875 16.082 277.496 16.082 L 240.082 16.082 L 240.082 3.574 L 277.496 3.574 C 284.773 3.574 290.695 9.496 290.695 16.773 L 290.695 16.988 C 290.695 20.699 289.121 24.257 286.378 26.75 L 252.816 57.3 C 252.671 57.429 252.589 57.617 252.589 57.812 C 252.589 58.191 252.902 58.503 253.281 58.503 L 290.722 58.503 Z M 290.722 71.011"/><g class="rocket"><path d="M 225.464 71.062 C 224.05 64.984 220.593 60.527 219.589 59.328 C 220.496 55.781 224.726 36.832 210.671 18.945 L 210.07 18.175 L 209.464 18.945 C 195.41 36.832 199.64 55.781 200.55 59.328 C 199.546 60.527 196.085 64.984 194.675 71.062 L 188.074 71.062 L 188.074 44.679 C 188.074 19.667 206.863 4.144 210.07 1.675 C 213.277 4.144 232.062 19.667 232.062 44.679 L 232.062 71.062 Z M 225.464 71.062"/><path class="flame" d="M 219.292 71.035 L 210.046 80.597 L 200.812 71.035 C 200.832 71.003 204.468 65.433 210.046 65.433 C 215.636 65.433 219.269 71.003 219.292 71.035"/></g></svg></p>
-  <p class="proto" dir="ltr">Design prototype. Nothing you type is sent.</p></footer>
-
-<svg id="ship" viewBox="184 0 52 82" aria-hidden="true" hidden><g class="rocket"><path d="M 225.464 71.062 C 224.05 64.984 220.593 60.527 219.589 59.328 C 220.496 55.781 224.726 36.832 210.671 18.945 L 210.07 18.175 L 209.464 18.945 C 195.41 36.832 199.64 55.781 200.55 59.328 C 199.546 60.527 196.085 64.984 194.675 71.062 L 188.074 71.062 L 188.074 44.679 C 188.074 19.667 206.863 4.144 210.07 1.675 C 213.277 4.144 232.062 19.667 232.062 44.679 L 232.062 71.062 Z M 225.464 71.062"/><path class="flame" d="M 219.292 71.035 L 210.046 80.597 L 200.812 71.035 C 200.832 71.003 204.468 65.433 210.046 65.433 C 215.636 65.433 219.269 71.003 219.292 71.035"/></g></svg>
 <canvas id="front" aria-hidden="true"></canvas>
+<script src="hat.js"></script>
 <script src="crm.js"></script>
 </body>
 </html>
